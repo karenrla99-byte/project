@@ -23,7 +23,12 @@ const MOVE_THRESHOLD = 10
  * - 거의 안 움직이면 탭: onTap (탭-탭 방식으로 넣기)
  * 전자칠판·태블릿 터치에서도 같은 코드로 동작한다 (조각에 touch-action: none 필요).
  */
-export function useDrag(onDrop: (id: string, slot: string | null) => void, onTap: (id: string) => void) {
+export function useDrag(
+  onDrop: (id: string, slot: string | null, x: number, y: number) => void,
+  onTap: (id: string) => void,
+  /** 화면 가장자리로 끌면 스크롤 (길어서 스크롤이 필요한 화면에서만) */
+  autoScroll = false,
+) {
   const start = useRef<Start | null>(null)
   const [ghost, setGhost] = useState<DragGhost | null>(null)
   const [overSlot, setOverSlot] = useState<string | null>(null)
@@ -49,11 +54,13 @@ export function useDrag(onDrop: (id: string, slot: string | null) => void, onTap
       if (!s.moved && Math.hypot(e.clientX - s.x, e.clientY - s.y) > MOVE_THRESHOLD) s.moved = true
       if (s.moved) {
         // 화면 위·아래 가장자리로 끌면 스크롤 (조각 상자에 가린 빈칸도 닿게)
-        const top = 140
-        const bottom = window.innerHeight - 260
-        if (e.clientY < bottom) s.armedDown = true
-        if (e.clientY < top) window.scrollBy(0, -18)
-        else if (s.armedDown && e.clientY > bottom) window.scrollBy(0, 18)
+        if (autoScroll) {
+          const top = 140
+          const bottom = window.innerHeight - 260
+          if (e.clientY < bottom) s.armedDown = true
+          if (e.clientY < top) window.scrollBy(0, -18)
+          else if (s.armedDown && e.clientY > bottom) window.scrollBy(0, 18)
+        }
         setGhost({ id, x: e.clientX, y: e.clientY })
         setOverSlot(slotAt(e.clientX, e.clientY))
       }
@@ -64,7 +71,7 @@ export function useDrag(onDrop: (id: string, slot: string | null) => void, onTap
       setGhost(null)
       setOverSlot(null)
       if (!s || s.id !== id) return
-      if (s.moved) onDrop(id, slotAt(e.clientX, e.clientY))
+      if (s.moved) onDrop(id, slotAt(e.clientX, e.clientY), e.clientX, e.clientY)
       else onTap(id)
     },
     onPointerCancel: () => {

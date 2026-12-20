@@ -1,3 +1,4 @@
+import type { ResolvedArtwork } from '../../lib/artwork'
 import type { HelpLevel, Person, PhotoCandidate, QuizSlot } from '../../data/types'
 
 /** 소개서에 들어갈 칸 (순서 = 퀴즈 순서) */
@@ -19,4 +20,8 @@ export interface FollowResult {
   pieces: number
   photo: PhotoCandidate | null
   maker: string
+  /** 대표 그림 퍼즐을 완성했는지 */
+  puzzleDone: boolean
+  /** 뒷장에 쓸 대표 그림 */
+  artwork: ResolvedArtwork | null
 }

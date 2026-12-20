@@ -5,6 +5,7 @@ import { PEOPLE } from '../data/people'
 import { useSettings, type ControlPosition, type FontScale, type SpeechMode } from '../lib/settings'
 import { canSpeak, speak } from '../lib/speech'
 import { HELP_LEVELS } from '../data/levels'
+import { ArtworkSettings } from './settings/ArtworkSettings'
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -143,6 +144,8 @@ export function SettingsScreen({ onBack }: { onBack: () => void }) {
         </div>
         <p className="set-note">인물 추가·수정, 사진 보관함, 백업은 다음 단계에서 만들어요.</p>
       </section>
+
+      <ArtworkSettings />
 
       <section>
         <h2>비밀번호</h2>

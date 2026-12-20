@@ -61,6 +61,7 @@ export function FillStep({ person, level, initial, onDone }: Props) {
       setMessage(next ? '이제 넣을 칸을 눌러요.' : '')
       if (next) say(`${quizBySlot.get(next)?.pieceText}. 이제 넣을 칸을 눌러요.`)
     },
+    true,
   )
 
   const tapSlot = (slot: QuizSlot) => {

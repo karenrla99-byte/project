@@ -53,6 +53,14 @@ export function DoneStep({ result, onAgain, onHome }: Props) {
         </div>
       </article>
 
+      {result.artwork && (
+        <article className="preview preview-back" aria-label="뒷장 미리보기">
+          <img src={result.artwork.url} alt={result.artwork.caption} />
+          <div className="preview-back-name">{person.name}</div>
+          <div className="preview-back-caption">{result.artwork.caption}</div>
+        </article>
+      )}
+
       <p className="coming-detail">꾸미기·인쇄·저장은 다음 단계에서 만들어요.</p>
       <div className="btn-pair">
         <button type="button" className="next-btn" onClick={onAgain}>

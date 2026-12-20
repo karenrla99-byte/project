@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import { BackButton } from '../../components/common'
 import type { HelpLevel, Person, PhotoCandidate } from '../../data/types'
+import { useArtwork } from '../../lib/artwork'
 import { stopSpeaking } from '../../lib/speech'
 import { DoneStep } from './DoneStep'
 import { FillStep } from './FillStep'
 import { MakerStep } from './MakerStep'
 import { PhotoStep } from './PhotoStep'
+import { PuzzleStep } from './PuzzleStep'
 import { QuizStep } from './QuizStep'
 import { StoryStep } from './StoryStep'
 import type { FollowResult, SheetAnswers } from './types'
@@ -32,13 +34,15 @@ interface Props {
 
 /** 수준 1 '따라가요' 흐름 */
 export function FollowFlow({ person, level, onExit, onHome }: Props) {
-  // 대표 그림이 없는 인물은 퍼즐 단계를 건너뛴다
-  const steps: Step[] = ['story', 'quiz', 'fill', ...(person.artwork ? (['puzzle'] as Step[]) : []), 'photo', 'maker', 'done']
+  // 대표 그림이 없는 인물은 퍼즐 단계를 건너뛴다 (선생님이 올린 그림 또는 데이터의 그림)
+  const artwork = useArtwork(person)
+  const steps: Step[] = ['story', 'quiz', 'fill', ...(artwork ? (['puzzle'] as Step[]) : []), 'photo', 'maker', 'done']
   const [step, setStep] = useState<Step>('story')
   const [pieces, setPieces] = useState(0)
   const [answers, setAnswers] = useState<SheetAnswers>({})
   const [photo, setPhoto] = useState<PhotoCandidate | null>(null)
   const [maker, setMaker] = useState('')
+  const [puzzleDone, setPuzzleDone] = useState(false)
 
   const idx = steps.indexOf(step)
   const goTo = (s: Step) => {
@@ -49,7 +53,7 @@ export function FollowFlow({ person, level, onExit, onHome }: Props) {
   const next = () => goTo(steps[Math.min(idx + 1, steps.length - 1)])
   const back = () => (idx === 0 ? onExit() : goTo(steps[idx - 1]))
 
-  const result: FollowResult = { person, level, answers, pieces, photo, maker }
+  const result: FollowResult = { person, level, answers, pieces, photo, maker, puzzleDone, artwork: artwork ?? null }
 
   let body
   switch (step) {
@@ -81,18 +85,17 @@ export function FollowFlow({ person, level, onExit, onHome }: Props) {
       )
       break
     case 'puzzle':
-      // 3단계에서 대표 그림 퍼즐을 만든다
-      body = (
-        <>
-          <div className="coming-soon">
-            <span aria-hidden>🧩</span>
-            <p>퍼즐 맞추기는 곧 만들어요!</p>
-          </div>
-          <button type="button" className="next-btn" onClick={next}>
-            넘어가기 ▶
-          </button>
-        </>
-      )
+      body = artwork ? (
+        <PuzzleStep
+          person={person}
+          level={level}
+          artwork={artwork}
+          onDone={() => {
+            setPuzzleDone(true)
+            next()
+          }}
+        />
+      ) : null
       break
     case 'photo':
       body = (
