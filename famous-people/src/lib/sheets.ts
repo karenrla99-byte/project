@@ -33,6 +33,22 @@ export const COLORS: Record<ColorId, { name: string; main: string; soft: string 
   purple: { name: '보라', main: '#6a1b9a', soft: '#f3e5f5' },
 }
 
+/** 스스로 점검표 표시 */
+export type CheckMark = 'good' | 'some' | 'next'
+export const CHECK_MARKS: Record<CheckMark, { emoji: string; label: string }> = {
+  good: { emoji: '😀', label: '잘했어요' },
+  some: { emoji: '🙂', label: '조금 했어요' },
+  next: { emoji: '🤔', label: '다음에 더' },
+}
+
+/** 수준 2 뒷장 '내가 찾은 것' */
+export interface FoundInfo {
+  queries: string[]
+  /** "사이트 · 만든 사람 · 주소" 한 줄씩 */
+  sources: { kind: string; line: string }[]
+  checks: { label: string; mark: CheckMark }[]
+}
+
 /** 화면·인쇄·이미지에 그리는 데 필요한 것 */
 export interface SheetRender {
   name: string
@@ -49,7 +65,16 @@ export interface SheetRender {
   artworkUrl?: string
   lineArtUrl?: string
   caption?: string
+  /** 수준 2: 찾은 것 정리 */
+  found?: FoundInfo
+  /** 뒷장: 대표 그림(기본) 또는 '내가 찾은 것' */
+  back?: 'art' | 'found'
   decor: SheetDecor
+}
+
+/** 뒷장이 있는지 */
+export function sheetHasBack(d: SheetRender): boolean {
+  return d.back === 'found' ? !!d.found : !!d.artworkUrl
 }
 
 /** IndexedDB 'sheets' 에 보관하는 완성 소개서 */

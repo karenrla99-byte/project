@@ -4,24 +4,28 @@ import { pagesFor, usePrint } from '../../components/sheet/PrintRoot'
 import { Scaled, SheetBack, SheetFront } from '../../components/sheet/SheetView'
 import { canShareFiles, downloadBlob, nodeToPng, pngsToPdf, safeName, shareFiles } from '../../lib/exporter'
 import { useSettings } from '../../lib/settings'
-import { newSheetId, saveSheet, type SheetDecor, type SheetRender } from '../../lib/sheets'
-import { followToRender } from './render'
-import type { FollowResult } from './types'
+import type { HelpLevel } from '../../data/types'
+import { newSheetId, saveSheet, sheetHasBack, type SheetRender } from '../../lib/sheets'
 
 interface Props {
-  result: FollowResult
-  decor: SheetDecor
+  data: SheetRender
+  /** 보관할 때 쓰는 인물 id */
+  personId: string
+  level: HelpLevel
+  /** 수준 1: 모은 퍼즐 조각 수 */
+  pieces?: number
   onSaved: () => void
   onAgain: () => void
+  againLabel?: string
   onHome: () => void
 }
 
-/** ⑧ 완성: 인쇄 / 이미지·PDF 저장 / 보내기 */
-export function DoneStep({ result, decor, onSaved, onAgain, onHome }: Props) {
+/** 완성: 인쇄 / 이미지·PDF 저장 / 보내기 (수준 1·2 같이 씀) */
+export function DoneStep({ data, personId, level, pieces = 0, onSaved, onAgain, againLabel = '👥 다른 인물 하기', onHome }: Props) {
   const { settings, say } = useSettings()
   const print = usePrint()
-  const data: SheetRender = followToRender(result, decor)
-  const hasBack = !!data.artworkUrl
+  const decor = data.decor
+  const hasBack = sheetHasBack(data)
   const hasLineArt = !!data.lineArtUrl
   const [flip, setFlip] = useState(false)
   const [colorIn, setColorIn] = useState(false)
@@ -40,31 +44,16 @@ export function DoneStep({ result, decor, onSaved, onAgain, onHome }: Props) {
     ;(async () => {
       try {
         let photo: { blob: Blob; credit: string } | undefined
-        if (result.photo) {
-          const blob = await fetch(result.photo.file).then((r) => r.blob())
-          photo = { blob, credit: data.photoCredit ?? '' }
+        if (data.photoUrl) {
+          // 다른 사이트 사진을 못 받아 오면 사진 없이라도 보관한다
+          const blob = await fetch(data.photoUrl)
+            .then((r) => (r.ok ? r.blob() : undefined))
+            .catch(() => undefined)
+          if (blob) photo = { blob, credit: data.photoCredit ?? '' }
         }
-        await saveSheet({
-          id: newSheetId(),
-          createdAt: Date.now(),
-          personId: result.person.id,
-          level: result.level,
-          fields: {
-            name: data.name,
-            birth: data.birth,
-            birthPlace: data.birthPlace,
-            job: data.job,
-            deed: data.deed,
-            great: data.great,
-            maker: data.maker,
-            emoji: data.emoji,
-            groups: data.groups,
-            photoCredit: data.photoCredit,
-            caption: data.caption,
-          },
-          photo,
-          decor,
-        })
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        const { photoUrl: _p, artworkUrl: _a, lineArtUrl: _l, decor: _d, ...fields } = data
+        await saveSheet({ id: newSheetId(), createdAt: Date.now(), personId, level, fields, photo, decor })
         setSaved('saved')
         onSaved()
       } catch {
@@ -128,7 +117,7 @@ export function DoneStep({ result, decor, onSaved, onAgain, onHome }: Props) {
     <>
       <ScreenTitle speech={`완성했어요! ${data.name} 소개서예요. 인쇄하거나 저장해요.`}>🎉 완성했어요!</ScreenTitle>
       <p className="step-note">
-        {result.pieces > 0 && <>퍼즐 조각 {result.pieces}개를 모았어요. </>}
+        {pieces > 0 && <>퍼즐 조각 {pieces}개를 모았어요. </>}
         {saved === 'saved' && '이 컴퓨터에 보관했어요. ✅'}
         {saved === 'failed' && '이 컴퓨터에 보관하지 못했어요. 그림이나 PDF로 저장해 주세요.'}
       </p>
@@ -218,7 +207,7 @@ export function DoneStep({ result, decor, onSaved, onAgain, onHome }: Props) {
 
       <div className="btn-pair">
         <button type="button" className="next-btn" onClick={onAgain}>
-          👥 다른 인물 하기
+          {againLabel}
         </button>
         <button type="button" className="sub-btn" onClick={onHome}>
           🏠 처음으로

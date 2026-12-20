@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { GROUPS } from '../../data/people'
-import { COLORS, fitSize, STICKER_SLOTS, type SheetRender, type StickerSlot } from '../../lib/sheets'
+import { CHECK_MARKS, COLORS, fitSize, STICKER_SLOTS, type SheetRender, type StickerSlot } from '../../lib/sheets'
 import { stickerById } from './stickers'
 
 /** A4 가로 (96dpi 기준 297×210mm) */
@@ -244,7 +244,61 @@ export function SheetFront({ data }: { data: SheetRender }) {
 }
 
 /** 뒷장: 대표 그림 (색칠용이면 선그림) */
+/** 수준 2 뒷장: 내가 찾은 것 (검색어, 출처 목록, 스스로 점검표) */
+function FoundBack({ data }: { data: SheetRender }) {
+  const f = data.found!
+  return (
+    <Page data={data} className="sp-found">
+      <div className="fd-head">
+        <span className="fd-title">🔎 내가 찾은 것</span>
+        <span className="fd-name">{data.name}</span>
+      </div>
+      <div className="fd-cols">
+        <div className="fd-col">
+          <div className="fd-sec">
+            <div className="fd-label">내가 만든 검색어</div>
+            {f.queries.map((q, i) => (
+              <div key={i} className="fd-query">
+                🔍 {q}
+              </div>
+            ))}
+          </div>
+          <div className="fd-sec">
+            <div className="fd-label">출처</div>
+            <ol className="fd-sources">
+              {f.sources.map((s, i) => (
+                <li key={i}>
+                  <b>{s.kind}</b> {s.line}
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+        <div className="fd-col">
+          <div className="fd-sec">
+            <div className="fd-label">스스로 점검표</div>
+            <table className="fd-checks">
+              <tbody>
+                {f.checks.map((c) => (
+                  <tr key={c.label}>
+                    <td>{c.label}</td>
+                    <td className="fd-mark">
+                      {CHECK_MARKS[c.mark].emoji} {CHECK_MARKS[c.mark].label}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="fd-maker">만든 이: {data.maker}</div>
+        </div>
+      </div>
+    </Page>
+  )
+}
+
 export function SheetBack({ data, colorIn = false }: { data: SheetRender; colorIn?: boolean }) {
+  if (data.back === 'found' && data.found) return <FoundBack data={data} />
   const src = colorIn && data.lineArtUrl ? data.lineArtUrl : data.artworkUrl
   return (
     <Page data={data} className="sp-back">

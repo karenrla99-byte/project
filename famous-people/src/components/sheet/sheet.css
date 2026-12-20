@@ -112,3 +112,20 @@
 .tpl-card .cd-head { margin-bottom: 4px; }
 .tpl-card .sp-text { line-height: 1.35; }
 .sp-info { overflow: hidden; }
+
+/* 수준 2 뒷장: 내가 찾은 것 */
+.sp-found .sp-frame { padding: 26px 34px; gap: 14px; }
+.fd-head { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 4px solid var(--c); padding-bottom: 8px; }
+.fd-title { font-size: 40px; font-weight: 900; color: var(--c); }
+.fd-name { font-size: 34px; font-weight: 900; }
+.fd-cols { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; }
+.fd-col { display: flex; flex-direction: column; gap: 16px; min-height: 0; overflow: hidden; }
+.fd-sec { display: flex; flex-direction: column; gap: 8px; }
+.fd-label { font-size: 22px; font-weight: 900; color: var(--c); background: var(--soft); border-radius: 10px; padding: 4px 12px; align-self: flex-start; }
+.fd-query { font-size: 26px; font-weight: 800; padding: 6px 16px; border: 3px solid var(--c); border-radius: 999px; }
+.fd-sources { margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 8px; font-size: 18px; line-height: 1.45; word-break: break-all; }
+.fd-sources b { display: inline-block; margin-right: 6px; color: var(--c); }
+.fd-checks { width: 100%; border-collapse: collapse; font-size: 20px; }
+.fd-checks td { border-bottom: 2px dashed #ccc; padding: 8px 4px; }
+.fd-mark { white-space: nowrap; text-align: right; font-weight: 800; }
+.fd-maker { margin-top: auto; text-align: right; font-size: 24px; font-weight: 800; }

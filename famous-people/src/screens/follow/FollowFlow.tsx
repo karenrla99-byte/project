@@ -196,8 +196,10 @@ export function FollowFlow({ person, level, onExit, onHome }: Props) {
     case 'done':
       body = (
         <DoneStep
-          result={result}
-          decor={decor}
+          data={followToRender(result, decor)}
+          personId={person.id}
+          level={level}
+          pieces={pieces}
           onSaved={() => idbDelete('drafts', person.id).catch(() => undefined)}
           onAgain={onExit}
           onHome={onHome}

@@ -4,6 +4,7 @@ import { Scaled, SheetBack, SheetFront } from '../../components/sheet/SheetView'
 import { STICKERS, stickerById } from '../../components/sheet/stickers'
 import {
   COLORS,
+  sheetHasBack,
   STICKER_SLOTS,
   type BorderId,
   type ColorId,
@@ -43,7 +44,7 @@ export function DecorateStep({ render, decor, onChange, onDone }: Props) {
   const [message, setMessage] = useState('')
   const wrapRef = useRef<HTMLDivElement>(null)
   const [previewW, setPreviewW] = useState(640)
-  const hasBack = !!render.artworkUrl
+  const hasBack = sheetHasBack(render)
   const data: SheetRender = { ...render, decor }
 
   useEffect(() => {

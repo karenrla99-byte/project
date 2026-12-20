@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { pagesFor, usePrint } from '../../components/sheet/PrintRoot'
 import { Scaled, SheetFront } from '../../components/sheet/SheetView'
 import { useSavedRenders } from '../../lib/savedRender'
-import { deleteSheet, listSheets, type SavedSheet } from '../../lib/sheets'
+import { deleteSheet, listSheets, sheetHasBack, type SavedSheet } from '../../lib/sheets'
 
 function when(ts: number) {
   const d = new Date(ts)
@@ -31,7 +31,7 @@ export function SheetsGallery({ onChanged }: { onChanged?: () => void }) {
     const pages = chosen.flatMap((s) => {
       const data = renders.get(s.id)
       if (!data) return []
-      return pagesFor(data, mode, { flip, hasBack: !!data.artworkUrl, padBlank: true })
+      return pagesFor(data, mode, { flip, hasBack: sheetHasBack(data), padBlank: true })
     })
     if (pages.length) print(pages)
   }

@@ -17,6 +17,8 @@ export interface Settings {
   controlPosition: ControlPosition
   /** 진짜 검색(구글·네이버 링크) — 기본 끔 */
   realSearch: boolean
+  /** 구글 검색에 세이프서치(safe=active) 붙이기 */
+  safeSearch: boolean
   padletUrl: string
   /** 연습 검색에서 위키미디어 공용 사진 찾기 보이기 */
   practicePhotos: boolean
@@ -32,6 +34,7 @@ const DEFAULTS: Settings = {
   highContrast: false,
   controlPosition: 'default',
   realSearch: false,
+  safeSearch: true,
   padletUrl: '',
   practicePhotos: true,
   hiddenPeople: [],

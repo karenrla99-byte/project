@@ -99,6 +99,17 @@ export function SettingsScreen({ onBack }: { onBack: () => void }) {
             onChange={(v) => update({ realSearch: v === 'on' })}
           />
         </Row>
+        <Row label="구글 세이프서치">
+          <Seg
+            value={settings.safeSearch ? 'on' : 'off'}
+            options={[
+              ['on', '켜기'],
+              ['off', '끄기'],
+            ]}
+            onChange={(v) => update({ safeSearch: v === 'on' })}
+          />
+          <span className="set-note">학교·기기의 유해 사이트 차단도 함께 확인해 주세요. 네이버는 주소로 켤 수 없어요.</span>
+        </Row>
         <Row label="연습 검색 사진 (위키미디어 공용)">
           <Seg
             value={settings.practicePhotos ? 'on' : 'off'}
