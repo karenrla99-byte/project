@@ -5,6 +5,7 @@ import type { HelpLevel, Person } from './data/types'
 import { stopSpeaking } from './lib/speech'
 import { requestPersistentStorage } from './lib/storage'
 import { ComingSoon } from './screens/ComingSoon'
+import { CopyrightLesson } from './screens/copyright/CopyrightLesson'
 import { FollowFlow } from './screens/follow/FollowFlow'
 import { HelpLevelSelect } from './screens/HelpLevelSelect'
 import { Home, type Mode } from './screens/Home'
@@ -88,7 +89,7 @@ export default function App() {
       )
       break
     case 'copyright':
-      screen = <ComingSoon title="출처·저작권 배우기" detail="카드 7장과 퀴즈 (6단계에서 만들어요)" onBack={home} />
+      screen = <CopyrightLesson onHome={home} />
       break
     case 'settings':
       screen = <SettingsScreen onBack={home} />
