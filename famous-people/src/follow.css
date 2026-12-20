@@ -75,16 +75,16 @@
 
 /* 소개서 채우기 */
 .sheet {
-  width: 100%; max-width: 1000px; background: #fffdf7; color: #2b2118;
-  border: 4px double #8d6e63; border-radius: 12px; padding: 20px 28px;
+  width: 100%; max-width: 1000px; background: #fffff6; color: #1f2f57;
+  border: 4px double #324e90; border-radius: 12px; padding: 20px 28px;
   display: flex; flex-direction: column; gap: 12px;
 }
 :root[data-contrast='high'] .sheet { background: #000; color: #fff; border-color: #fff; }
-.sheet-kicker { font-size: 0.95rem; letter-spacing: 0.2em; color: #8d6e63; text-align: center; border-bottom: 2px solid #8d6e63; padding-bottom: 6px; }
+.sheet-kicker { font-size: 0.95rem; letter-spacing: 0.2em; color: #324e90; text-align: center; border-bottom: 2px solid #324e90; padding-bottom: 6px; }
 .sheet-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .sheet-label {
   flex: 0 0 200px; font-weight: 800; font-size: 1.1rem; padding: 6px 12px;
-  background: #efe3cf; border-radius: 10px; text-align: center; color: #2b2118; line-height: 1.3; word-break: keep-all;
+  background: #eef2c4; border-radius: 10px; text-align: center; color: #1f2f57; line-height: 1.3; word-break: keep-all;
 }
 .sheet-fixed { font-size: 1.3rem; font-weight: 700; }
 .sheet-name .blank, .sheet-name .blank.filled { font-size: 2rem; }
@@ -92,15 +92,15 @@
 
 .blank {
   flex: 1; min-height: 80px; min-width: 200px; padding: 8px 16px;
-  border: 4px dashed #bcaaa4; border-radius: 18px; background: transparent;
+  border: 4px dashed #a9b4cc; border-radius: 18px; background: transparent;
   display: flex; align-items: center; gap: 10px; font-size: 1.35rem; font-weight: 700; text-align: left; color: inherit;
 }
-.blank-q { font-size: 2rem; color: #bcaaa4; margin: 0 auto; }
-.blank.ready { border-color: var(--accent); background: rgba(255, 143, 0, 0.08); animation: breathe 1.2s ease-in-out infinite; }
-.blank.over { border-style: solid; border-color: var(--accent); background: rgba(255, 143, 0, 0.18); }
+.blank-q { font-size: 2rem; color: #a9b4cc; margin: 0 auto; }
+.blank.ready { border-color: var(--accent); background: rgba(83, 162, 199, 0.08); animation: breathe 1.2s ease-in-out infinite; }
+.blank.over { border-style: solid; border-color: var(--accent); background: rgba(83, 162, 199, 0.18); }
 .blank.filled { border: 4px solid #81c784; background: #e8f5e9; cursor: default; animation: pop 0.3s ease-out; }
 :root[data-contrast='high'] .blank.filled { background: #000; }
-@keyframes breathe { 50% { background: rgba(255, 143, 0, 0.2); } }
+@keyframes breathe { 50% { background: rgba(83, 162, 199, 0.2); } }
 
 .great-choices { flex: 1; display: flex; flex-direction: column; gap: 10px; min-width: 260px; }
 .great-choice {
@@ -119,7 +119,7 @@
 .tray-empty { font-size: 1.4rem; font-weight: 800; }
 .piece {
   min-height: 80px; padding: 10px 20px; border-radius: 18px; border: 4px solid #fff;
-  background: var(--c-yellow); font-size: 1.3rem; font-weight: 800; color: #2b2118;
+  background: var(--c-yellow); font-size: 1.3rem; font-weight: 800; color: #1f2f57;
   display: flex; align-items: center; gap: 10px; box-shadow: 0 5px 0 rgba(0, 0, 0, 0.2);
   touch-action: none; user-select: none; -webkit-user-select: none;
 }
@@ -135,12 +135,12 @@
 .voice-input { display: flex; gap: 10px; align-items: stretch; }
 .voice-input input, .voice-input textarea {
   flex: 1; min-height: 72px; font: inherit; font-size: 1.3rem; padding: 10px 16px;
-  border-radius: 16px; border: 3px solid var(--line); background: #fff; color: #2b2118; resize: vertical;
+  border-radius: 16px; border: 3px solid var(--line); background: #fff; color: #1f2f57; resize: vertical;
 }
 .mic-btn { min-width: 72px; border-radius: 16px; border: 3px solid var(--line); background: var(--card); font-size: 1.8rem; }
 .mic-btn.on { background: #ffcdd2; border-color: #e53935; animation: breathe 1s infinite; }
 .hint-btn { align-self: flex-start; min-height: 48px; padding: 0 14px; border-radius: 12px; border: 2px solid var(--line); background: var(--card); font-weight: 700; }
-.write-hint { display: flex; align-items: center; gap: 8px; color: #6b5a48; font-size: 1.05rem; }
+.write-hint { display: flex; align-items: center; gap: 8px; color: #4d5d80; font-size: 1.05rem; }
 .write-hint .speak-btn { min-width: 44px; min-height: 44px; font-size: 1.1rem; }
 
 :root[data-controls='bottom'] .tray { bottom: calc(var(--footer-h) + var(--topbar-h) + 8px); }
@@ -159,16 +159,16 @@
 /* 완성 미리보기 (A4 가로 비율) */
 .preview {
   width: 100%; max-width: 1000px; aspect-ratio: 297 / 210; display: flex; gap: 24px;
-  background: #fffdf7; color: #2b2118; border: 4px double #8d6e63; border-radius: 12px; padding: 24px;
+  background: #fffff6; color: #1f2f57; border: 4px double #324e90; border-radius: 12px; padding: 24px;
 }
-.preview-photo { flex: 0 0 33%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: #efe3cf; border-radius: 12px; overflow: hidden; }
+.preview-photo { flex: 0 0 33%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: #eef2c4; border-radius: 12px; overflow: hidden; }
 .preview-photo img { width: 100%; height: 85%; object-fit: cover; }
-.preview-photo small { font-size: 0.7rem; color: #6b5a48; padding: 0 6px; }
+.preview-photo small { font-size: 0.7rem; color: #4d5d80; padding: 0 6px; }
 .preview-emoji { font-size: 6rem; }
 .preview-body { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .preview-name { font-size: 2.4rem; text-align: center; }
 .preview dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 1.05rem; }
-.preview dt { font-weight: 800; color: #8d6e63; }
+.preview dt { font-weight: 800; color: #324e90; }
 .preview dd { margin: 0; font-weight: 600; }
 .preview-maker { margin-top: auto; text-align: right; font-weight: 700; }
 
@@ -182,10 +182,10 @@
 /* 퍼즐 */
 .puzzle-wrap { width: 100%; display: flex; gap: 20px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
 .puzzle-board {
-  position: relative; flex: none; background: #fffdf7; border: 4px solid #8d6e63; border-radius: 12px;
+  position: relative; flex: none; background: #fffff6; border: 4px solid #324e90; border-radius: 12px;
   overflow: hidden; touch-action: none;
 }
-.puzzle-board.ready { border-color: var(--accent); box-shadow: 0 0 0 6px rgba(255, 143, 0, 0.25); cursor: pointer; }
+.puzzle-board.ready { border-color: var(--accent); box-shadow: 0 0 0 6px rgba(83, 162, 199, 0.25); cursor: pointer; }
 .puzzle-board.complete { border-color: #43a047; animation: pop 0.4s ease-out; }
 .puzzle-board > img { position: absolute; user-select: none; -webkit-user-drag: none; pointer-events: none; }
 .puzzle-sketch, .puzzle-lines, .puzzle-full { inset: 0; width: 100%; height: 100%; }
@@ -194,7 +194,7 @@
 .puzzle-sketch.level-high { opacity: 0.7; }
 .puzzle-placed { animation: snap 0.25s ease-out; }
 .puzzle-full { animation: fadein 0.6s ease-out; }
-.puzzle-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: #8d6e63; }
+.puzzle-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: #324e90; }
 @keyframes snap { from { transform: scale(1.08); filter: brightness(1.3); } to { transform: scale(1); filter: none; } }
 @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
 

@@ -19,7 +19,7 @@ export interface SheetDecor {
 
 export const DEFAULT_DECOR: SheetDecor = {
   template: 'news',
-  color: 'orange',
+  color: 'blue',
   border: 'line',
   stickers: {},
   groupDeco: true,
@@ -29,7 +29,7 @@ export const COLORS: Record<ColorId, { name: string; main: string; soft: string 
   red: { name: '빨강', main: '#d32f2f', soft: '#ffebee' },
   orange: { name: '주황', main: '#ef6c00', soft: '#fff3e0' },
   green: { name: '초록', main: '#2e7d32', soft: '#e8f5e9' },
-  blue: { name: '파랑', main: '#1565c0', soft: '#e3f2fd' },
+  blue: { name: '파랑', main: '#324e90', soft: '#e4f1f8' },
   purple: { name: '보라', main: '#6a1b9a', soft: '#f3e5f5' },
 }
 

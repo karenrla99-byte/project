@@ -1,20 +1,25 @@
-/* 글꼴: 저작권 문제 없는 시스템 글꼴만 사용 */
+/* 글꼴: Pretendard (SIL OFL, src/fonts.css) — 없으면 시스템 글꼴
+ * 색: #FBFDD8 바탕 · #CFD661 연두 · #53A2C7 하늘 · #324E90 남색 */
 :root {
-  --font: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif;
+  --font: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif;
   --scale: 1;
-  --bg: #fff8e7;
-  --fg: #2b2118;
-  --muted: #6b5a48;
+  --p-cream: #fbfdd8;
+  --p-lime: #cfd661;
+  --p-sky: #53a2c7;
+  --p-navy: #324e90;
+  --bg: var(--p-cream);
+  --fg: #1f2f57;
+  --muted: #4d5d80;
   --card: #ffffff;
-  --line: #e7d6b8;
-  --accent: #ff8f00;
-  --focus: #1565c0;
-  --c-yellow: #ffe082;
-  --c-blue: #90caf9;
-  --c-green: #a5d6a7;
-  --c-pink: #f8bbd0;
-  --c-purple: #ce93d8;
-  --c-gray: #e0e0e0;
+  --line: #d9df9a;
+  --accent: var(--p-navy);
+  --focus: var(--p-sky);
+  --c-yellow: var(--p-lime);
+  --c-blue: #bfe0ef;
+  --c-green: #e4e9a8;
+  --c-pink: #a9d1e4;
+  --c-purple: #c9d3ec;
+  --c-gray: #e6e8d8;
   --btn-min: 80px;
   --topbar-h: 96px;
   --footer-h: 44px;
@@ -214,7 +219,7 @@ h1, h2 { margin: 0; }
 .small-btn.danger { color: #c62828; }
 
 /* 설정: 완성 소개서·백업 */
-.backup-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 18px; border-radius: 18px; background: #fff3cd; border: 3px solid #ffb300; color: #5d4037; font-size: 1.05rem; }
+.backup-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 18px; border-radius: 18px; background: #eef2b8; border: 3px solid var(--p-lime); color: var(--fg); font-size: 1.05rem; }
 .small-btn.on { border-color: var(--accent); background: var(--c-yellow); }
 .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(256px, 1fr)); gap: 14px; }
 .gallery-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px; border-radius: 16px; border: 3px solid var(--line); background: var(--bg); }
