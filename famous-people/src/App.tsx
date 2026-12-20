@@ -5,6 +5,7 @@ import type { HelpLevel, Person } from './data/types'
 import { stopSpeaking } from './lib/speech'
 import { requestPersistentStorage } from './lib/storage'
 import { ComingSoon } from './screens/ComingSoon'
+import { FollowFlow } from './screens/follow/FollowFlow'
 import { HelpLevelSelect } from './screens/HelpLevelSelect'
 import { Home, type Mode } from './screens/Home'
 import { PersonSelect } from './screens/PersonSelect'
@@ -68,10 +69,12 @@ export default function App() {
       break
     case 'follow':
       screen = (
-        <ComingSoon
-          title={`${route.person.name} 알아보기`}
-          detail="이야기 듣기 → 문제 5개 → 소개서 채우기 (2단계에서 만들어요)"
-          onBack={() => go({ name: 'people', level: route.level })}
+        <FollowFlow
+          key={route.person.id}
+          person={route.person}
+          level={route.level}
+          onExit={() => go({ name: 'people', level: route.level })}
+          onHome={home}
         />
       )
       break
