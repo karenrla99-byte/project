@@ -1,0 +1,128 @@
+import { useEffect, useState } from 'react'
+import { Footer, FullscreenButton } from './components/common'
+import { SettingsGate } from './components/SettingsGate'
+import type { HelpLevel, Person } from './data/types'
+import { stopSpeaking } from './lib/speech'
+import { requestPersistentStorage } from './lib/storage'
+import { ComingSoon } from './screens/ComingSoon'
+import { HelpLevelSelect } from './screens/HelpLevelSelect'
+import { Home, type Mode } from './screens/Home'
+import { PersonSelect } from './screens/PersonSelect'
+import { SettingsScreen } from './screens/SettingsScreen'
+import { TopicSelect } from './screens/TopicSelect'
+import type { Topic } from './data/levels'
+
+type Route =
+  | { name: 'home' }
+  | { name: 'help'; mode: Mode }
+  | { name: 'people'; level: HelpLevel }
+  | { name: 'topics'; level: HelpLevel }
+  | { name: 'follow'; level: HelpLevel; person: Person }
+  | { name: 'search'; level: HelpLevel; topic: Topic }
+  | { name: 'copyright' }
+  | { name: 'settings' }
+
+export default function App() {
+  const [route, setRoute] = useState<Route>({ name: 'home' })
+  const [gateOpen, setGateOpen] = useState(false)
+
+  useEffect(() => {
+    void requestPersistentStorage()
+  }, [])
+
+  const go = (r: Route) => {
+    stopSpeaking()
+    setRoute(r)
+    window.scrollTo(0, 0)
+  }
+  const home = () => go({ name: 'home' })
+
+  let screen
+  switch (route.name) {
+    case 'home':
+      screen = <Home onPick={(mode) => go({ name: 'help', mode })} onCopyright={() => go({ name: 'copyright' })} />
+      break
+    case 'help':
+      screen = (
+        <HelpLevelSelect
+          onBack={home}
+          onPick={(level) => go(route.mode === 'follow' ? { name: 'people', level } : { name: 'topics', level })}
+        />
+      )
+      break
+    case 'people':
+      screen = (
+        <PersonSelect
+          onBack={() => go({ name: 'help', mode: 'follow' })}
+          onPick={(person) => go({ name: 'follow', level: route.level, person })}
+        />
+      )
+      break
+    case 'topics':
+      screen = (
+        <TopicSelect
+          onBack={() => go({ name: 'help', mode: 'search' })}
+          onPick={(topic) => go({ name: 'search', level: route.level, topic })}
+        />
+      )
+      break
+    case 'follow':
+      screen = (
+        <ComingSoon
+          title={`${route.person.name} 알아보기`}
+          detail="이야기 듣기 → 문제 5개 → 소개서 채우기 (2단계에서 만들어요)"
+          onBack={() => go({ name: 'people', level: route.level })}
+        />
+      )
+      break
+    case 'search':
+      screen = (
+        <ComingSoon
+          title={`${route.topic.label} 찾기`}
+          detail="검색어 만들기 → 연습 검색 (7단계에서 만들어요)"
+          onBack={() => go({ name: 'topics', level: route.level })}
+        />
+      )
+      break
+    case 'copyright':
+      screen = <ComingSoon title="출처·저작권 배우기" detail="카드 7장과 퀴즈 (6단계에서 만들어요)" onBack={home} />
+      break
+    case 'settings':
+      screen = <SettingsScreen onBack={home} />
+      break
+  }
+
+  return (
+    <div className="app">
+      <header className="topbar">
+        <FullscreenButton />
+        {route.name !== 'home' && route.name !== 'settings' && (
+          <button type="button" className="corner-btn home-btn" onClick={home} aria-label="처음으로">
+            <span aria-hidden>🏠</span>
+            <span className="corner-label">처음</span>
+          </button>
+        )}
+        {route.name !== 'settings' && (
+          <button type="button" className="corner-btn settings-btn" onClick={() => setGateOpen(true)} aria-label="설정">
+            <span aria-hidden>⚙️</span>
+            <span className="corner-label">설정</span>
+          </button>
+        )}
+      </header>
+
+      <main className="main">{screen}</main>
+
+      <Footer linkable={route.name === 'home'} />
+
+      {gateOpen && (
+        <SettingsGate
+          onCancel={() => setGateOpen(false)}
+          onPass={() => {
+            setGateOpen(false)
+            go({ name: 'settings' })
+          }}
+        />
+      )}
+    </div>
+  )
+}
