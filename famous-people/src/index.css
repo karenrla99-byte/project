@@ -212,3 +212,13 @@ h1, h2 { margin: 0; }
 .muted-badge { background: var(--c-gray); color: #555; }
 .small-btn:disabled { opacity: 0.45; cursor: default; }
 .small-btn.danger { color: #c62828; }
+
+/* 설정: 완성 소개서·백업 */
+.backup-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 18px; border-radius: 18px; background: #fff3cd; border: 3px solid #ffb300; color: #5d4037; font-size: 1.05rem; }
+.small-btn.on { border-color: var(--accent); background: var(--c-yellow); }
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(256px, 1fr)); gap: 14px; }
+.gallery-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px; border-radius: 16px; border: 3px solid var(--line); background: var(--bg); }
+.gallery-card.on { border-color: var(--accent); background: var(--c-yellow); }
+.gallery-check { position: absolute; top: 12px; left: 12px; z-index: 2; font-size: 1.4rem; }
+.gallery-meta { font-size: 0.9rem; }
+.gallery-loading { width: 240px; height: 170px; background: var(--line); border-radius: 4px; }

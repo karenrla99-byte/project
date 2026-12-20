@@ -6,6 +6,8 @@ import { useSettings, type ControlPosition, type FontScale, type SpeechMode } fr
 import { canSpeak, speak } from '../lib/speech'
 import { HELP_LEVELS } from '../data/levels'
 import { ArtworkSettings } from './settings/ArtworkSettings'
+import { BackupReminder, BackupSettings, useUnbackedCount } from './settings/BackupSettings'
+import { SheetsGallery } from './settings/SheetsGallery'
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -31,6 +33,9 @@ function Seg<T extends string>({ value, options, onChange }: { value: T; options
 export function SettingsScreen({ onBack }: { onBack: () => void }) {
   const { settings, update } = useSettings()
   const [changingPin, setChangingPin] = useState<'off' | 'new' | 'confirm'>('off')
+  const [dataVersion, setDataVersion] = useState(0)
+  const unbacked = useUnbackedCount(dataVersion)
+  const bump = () => setDataVersion((v) => v + 1)
   const [draftPin, setDraftPin] = useState('')
   const [pinMsg, setPinMsg] = useState('')
 
@@ -45,6 +50,7 @@ export function SettingsScreen({ onBack }: { onBack: () => void }) {
     <div className="screen settings">
       <BackButton onClick={onBack} label="나가기" />
       <h1>⚙️ 선생님 설정</h1>
+      <BackupReminder count={unbacked} onBackup={() => document.getElementById('backup')?.scrollIntoView({ behavior: 'smooth' })} />
 
       <section>
         <h2>수업</h2>
@@ -142,10 +148,14 @@ export function SettingsScreen({ onBack }: { onBack: () => void }) {
             )
           })}
         </div>
-        <p className="set-note">인물 추가·수정, 사진 보관함, 백업은 다음 단계에서 만들어요.</p>
+        <p className="set-note">인물 추가·수정과 사진 보관함은 다음 단계에서 만들어요.</p>
       </section>
 
       <ArtworkSettings />
+
+      <SheetsGallery key={dataVersion} onChanged={bump} />
+
+      <BackupSettings onDone={bump} />
 
       <section>
         <h2>비밀번호</h2>

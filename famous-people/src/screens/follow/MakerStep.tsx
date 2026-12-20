@@ -2,9 +2,9 @@ import { useState } from 'react'
 import { ScreenTitle } from '../../components/common'
 import { VoiceTextInput } from '../../components/VoiceTextInput'
 
-/** 만든 이 (이름 또는 별명). 소개서에만 들어가고 따로 저장하지 않는다 */
-export function MakerStep({ onDone }: { onDone: (maker: string) => void }) {
-  const [name, setName] = useState('')
+/** 만든 이 (이름 또는 별명). 소개서 안에만 들어간다 (학생 명단은 따로 만들지 않음) */
+export function MakerStep({ initial = '', onDone }: { initial?: string; onDone: (maker: string) => void }) {
+  const [name, setName] = useState(initial)
   const ok = name.trim().length > 0
   return (
     <>

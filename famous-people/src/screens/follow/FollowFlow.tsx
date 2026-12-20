@@ -1,18 +1,22 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { BackButton } from '../../components/common'
 import type { HelpLevel, Person, PhotoCandidate } from '../../data/types'
 import { useArtwork } from '../../lib/artwork'
+import { idbDelete, idbGet, idbPut } from '../../lib/db'
+import { DEFAULT_DECOR, type SheetDecor } from '../../lib/sheets'
 import { stopSpeaking } from '../../lib/speech'
+import { DecorateStep } from './DecorateStep'
 import { DoneStep } from './DoneStep'
 import { FillStep } from './FillStep'
 import { MakerStep } from './MakerStep'
 import { PhotoStep } from './PhotoStep'
 import { PuzzleStep } from './PuzzleStep'
+import { followToRender } from './render'
 import { QuizStep } from './QuizStep'
 import { StoryStep } from './StoryStep'
 import type { FollowResult, SheetAnswers } from './types'
 
-type Step = 'story' | 'quiz' | 'fill' | 'puzzle' | 'photo' | 'maker' | 'done'
+type Step = 'story' | 'quiz' | 'fill' | 'puzzle' | 'photo' | 'decorate' | 'maker' | 'done'
 
 const STEP_INFO: Record<Step, { emoji: string; label: string }> = {
   story: { emoji: '📖', label: '이야기' },
@@ -20,8 +24,22 @@ const STEP_INFO: Record<Step, { emoji: string; label: string }> = {
   fill: { emoji: '📰', label: '소개서' },
   puzzle: { emoji: '🧩', label: '퍼즐' },
   photo: { emoji: '📷', label: '사진' },
+  decorate: { emoji: '🎨', label: '꾸미기' },
   maker: { emoji: '✍️', label: '만든 이' },
   done: { emoji: '🎉', label: '완성' },
+}
+
+/** 임시 저장 (IndexedDB 'drafts', 키 = 인물 id) */
+interface Draft {
+  level: HelpLevel
+  step: Step
+  pieces: number
+  answers: SheetAnswers
+  photo: PhotoCandidate | null
+  maker: string
+  puzzleDone: boolean
+  decor: SheetDecor
+  savedAt: number
 }
 
 interface Props {
@@ -36,13 +54,48 @@ interface Props {
 export function FollowFlow({ person, level, onExit, onHome }: Props) {
   // 대표 그림이 없는 인물은 퍼즐 단계를 건너뛴다 (선생님이 올린 그림 또는 데이터의 그림)
   const artwork = useArtwork(person)
-  const steps: Step[] = ['story', 'quiz', 'fill', ...(artwork ? (['puzzle'] as Step[]) : []), 'photo', 'maker', 'done']
+  const steps: Step[] = ['story', 'quiz', 'fill', ...(artwork ? (['puzzle'] as Step[]) : []), 'photo', 'decorate', 'maker', 'done']
   const [step, setStep] = useState<Step>('story')
   const [pieces, setPieces] = useState(0)
   const [answers, setAnswers] = useState<SheetAnswers>({})
   const [photo, setPhoto] = useState<PhotoCandidate | null>(null)
   const [maker, setMaker] = useState('')
   const [puzzleDone, setPuzzleDone] = useState(false)
+  const [decor, setDecor] = useState<SheetDecor>(DEFAULT_DECOR)
+  const [draft, setDraft] = useState<Draft | null>(null)
+  const [draftChecked, setDraftChecked] = useState(false)
+
+  // 지난번에 하던 것 불러오기
+  useEffect(() => {
+    idbGet<Draft>('drafts', person.id)
+      .then((d) => {
+        if (d && d.level === level && d.step !== 'story' && d.step !== 'done') setDraft(d)
+      })
+      .catch(() => undefined)
+      .finally(() => setDraftChecked(true))
+  }, [person.id, level])
+
+  // 단계가 바뀔 때마다 임시 저장
+  useEffect(() => {
+    if (!draftChecked || draft || step === 'story' || step === 'done') return
+    const d: Draft = { level, step, pieces, answers, photo, maker, puzzleDone, decor, savedAt: Date.now() }
+    idbPut('drafts', person.id, d).catch(() => undefined)
+  }, [draftChecked, draft, step, level, pieces, answers, photo, maker, puzzleDone, decor, person.id])
+
+  const resume = (d: Draft) => {
+    setPieces(d.pieces)
+    setAnswers(d.answers)
+    setPhoto(d.photo)
+    setMaker(d.maker)
+    setPuzzleDone(d.puzzleDone)
+    setDecor(d.decor ?? DEFAULT_DECOR)
+    setStep(d.step === 'puzzle' && artwork === null ? 'photo' : d.step)
+    setDraft(null)
+  }
+  const discard = () => {
+    idbDelete('drafts', person.id).catch(() => undefined)
+    setDraft(null)
+  }
 
   const idx = steps.indexOf(step)
   const goTo = (s: Step) => {
@@ -108,9 +161,20 @@ export function FollowFlow({ person, level, onExit, onHome }: Props) {
         />
       )
       break
+    case 'decorate':
+      body = (
+        <DecorateStep
+          render={followToRender({ ...result, maker: maker || '○○○' }, decor)}
+          decor={decor}
+          onChange={setDecor}
+          onDone={next}
+        />
+      )
+      break
     case 'maker':
       body = (
         <MakerStep
+          initial={maker}
           onDone={(m) => {
             setMaker(m)
             next()
@@ -119,7 +183,15 @@ export function FollowFlow({ person, level, onExit, onHome }: Props) {
       )
       break
     case 'done':
-      body = <DoneStep result={result} onAgain={onExit} onHome={onHome} />
+      body = (
+        <DoneStep
+          result={result}
+          decor={decor}
+          onSaved={() => idbDelete('drafts', person.id).catch(() => undefined)}
+          onAgain={onExit}
+          onHome={onHome}
+        />
+      )
       break
   }
 
@@ -137,6 +209,28 @@ export function FollowFlow({ person, level, onExit, onHome }: Props) {
         </ol>
       </div>
       {body}
+
+      {draft && (
+        <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="이어서 할까요?">
+          <div className="modal resume-modal">
+            <div className="resume-emoji" aria-hidden>
+              {person.emoji}
+            </div>
+            <h2>지난번에 하던 {person.name} 소개서가 있어요</h2>
+            <p className="pin-message">
+              {STEP_INFO[draft.step].emoji} {STEP_INFO[draft.step].label} 단계까지 했어요. 이어서 할까요?
+            </p>
+            <div className="btn-pair">
+              <button type="button" className="next-btn" onClick={() => resume(draft)}>
+                ▶ 이어서 하기
+              </button>
+              <button type="button" className="sub-btn" onClick={discard}>
+                처음부터
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
