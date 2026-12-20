@@ -1,9 +1,9 @@
 /** 작은 IndexedDB 도우미 (의존성 없음) */
 
 const DB_NAME = 'bitnaneun'
-const DB_VERSION = 1
-/** artworks: 대표 그림 / photos: 사진 보관함 / sheets: 완성 소개서 / drafts: 임시 저장 */
-export const STORES = ['artworks', 'photos', 'sheets', 'drafts'] as const
+const DB_VERSION = 2
+/** artworks: 대표 그림 / photos: 사진 보관함 / sheets: 완성 소개서 / drafts: 임시 저장 / people: 선생님이 추가·수정한 인물 */
+export const STORES = ['artworks', 'photos', 'sheets', 'drafts', 'people'] as const
 export type StoreName = (typeof STORES)[number]
 
 let dbPromise: Promise<IDBDatabase> | null = null
@@ -20,7 +20,15 @@ function openDB(): Promise<IDBDatabase> {
       const db = req.result
       for (const s of STORES) if (!db.objectStoreNames.contains(s)) db.createObjectStore(s)
     }
-    req.onsuccess = () => resolve(req.result)
+    req.onsuccess = () => {
+      const db = req.result
+      // 다른 탭이 새 버전으로 열려고 하면 닫아 준다
+      db.onversionchange = () => {
+        db.close()
+        dbPromise = null
+      }
+      resolve(db)
+    }
     req.onerror = () => reject(req.error)
   })
   dbPromise.catch(() => {

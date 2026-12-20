@@ -33,9 +33,16 @@ export interface QuizItem {
 
 export interface PhotoCandidate {
   file: string
+  /** 출처: 사이트 이름 */
   source: string
+  /** 만든 사람(찍은 사람) */
   author: string
+  /** 이용 조건 (CC BY 등) */
   license: string
+  /** 사진 주소(선택) */
+  url?: string
+  /** 선생님 사진 보관함(IndexedDB 'photos')의 사진이면 그 키 */
+  libraryId?: string
 }
 
 export interface Person {

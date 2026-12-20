@@ -6,13 +6,16 @@ import './components/sheet/sheet.css'
 import App from './App.tsx'
 import { SettingsProvider } from './lib/settings.tsx'
 import { PrintProvider } from './components/sheet/PrintRoot.tsx'
+import { PeopleProvider } from './lib/people.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <SettingsProvider>
-      <PrintProvider>
-        <App />
-      </PrintProvider>
+      <PeopleProvider>
+        <PrintProvider>
+          <App />
+        </PrintProvider>
+      </PeopleProvider>
     </SettingsProvider>
   </StrictMode>,
 )

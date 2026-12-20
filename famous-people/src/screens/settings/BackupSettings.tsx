@@ -60,7 +60,7 @@ export function BackupSettings({ onDone }: { onDone: () => void }) {
     setMsg('')
     try {
       const r = await importBackup(file, { settings: withSettings })
-      setMsg(`불러왔어요. 소개서 ${r.sheets}장, 대표 그림 ${r.artworks}개, 사진 ${r.photos}장${r.settings ? ', 설정' : ''}. ✅`)
+      setMsg(`불러왔어요. 소개서 ${r.sheets}장, 대표 그림 ${r.artworks}개, 사진 ${r.photos}장, 인물 ${r.people}명${r.settings ? ', 설정' : ''}. ✅`)
       onDone()
       // 설정을 바꿨으면 새로 읽기
       if (r.settings) setTimeout(() => window.location.reload(), 1200)

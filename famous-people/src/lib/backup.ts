@@ -1,5 +1,5 @@
 /**
- * 백업 파일(.zip): 설정(localStorage) + IndexedDB 전체(대표 그림, 사진 보관함, 완성 소개서, 임시 저장)
+ * 백업 파일(.zip): 설정(localStorage) + IndexedDB 전체(대표 그림, 사진 보관함, 완성 소개서, 임시 저장, 추가·수정한 인물)
  *
  * zip 안 구조
  *   backup.json   { app, version, createdAt, settings, stores: { [store]: { [key]: value } } }
@@ -7,6 +7,8 @@
  */
 import { idbGet, idbKeys, idbPut, STORES, type StoreName } from './db'
 import { loadJSON, saveJSON } from './storage'
+import { notifyPeopleChanged } from './people'
+import { notifyPhotosChanged } from './photos'
 
 const APP = 'bitnaneun'
 const VERSION = 1
@@ -61,6 +63,7 @@ export interface ImportSummary {
   sheets: number
   artworks: number
   photos: number
+  people: number
   settings: boolean
 }
 
@@ -90,7 +93,7 @@ export async function importBackup(file: Blob, opts: { settings: boolean }): Pro
     return v
   }
 
-  const summary: ImportSummary = { sheets: 0, artworks: 0, photos: 0, settings: false }
+  const summary: ImportSummary = { sheets: 0, artworks: 0, photos: 0, people: 0, settings: false }
   for (const s of STORES) {
     const entries = Object.entries((data.stores?.[s] ?? {}) as Record<string, unknown>)
     for (const [key, value] of entries) {
@@ -98,8 +101,11 @@ export async function importBackup(file: Blob, opts: { settings: boolean }): Pro
       if (s === 'sheets') summary.sheets++
       if (s === 'artworks') summary.artworks++
       if (s === 'photos') summary.photos++
+      if (s === 'people') summary.people++
     }
   }
+  notifyPeopleChanged()
+  notifyPhotosChanged()
   if (opts.settings && data.settings && typeof data.settings === 'object') {
     saveJSON('settings', data.settings)
     summary.settings = true

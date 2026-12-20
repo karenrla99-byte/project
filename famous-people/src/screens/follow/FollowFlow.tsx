@@ -3,6 +3,7 @@ import { BackButton } from '../../components/common'
 import type { HelpLevel, Person, PhotoCandidate } from '../../data/types'
 import { useArtwork } from '../../lib/artwork'
 import { idbDelete, idbGet, idbPut } from '../../lib/db'
+import { usePhotoCandidates } from '../../lib/photos'
 import { DEFAULT_DECOR, type SheetDecor } from '../../lib/sheets'
 import { stopSpeaking } from '../../lib/speech'
 import { DecorateStep } from './DecorateStep'
@@ -64,6 +65,15 @@ export function FollowFlow({ person, level, onExit, onHome }: Props) {
   const [decor, setDecor] = useState<SheetDecor>(DEFAULT_DECOR)
   const [draft, setDraft] = useState<Draft | null>(null)
   const [draftChecked, setDraftChecked] = useState(false)
+  const candidates = usePhotoCandidates(person)
+
+  // 사진 보관함 사진은 주소가 매번 새로 만들어지므로, 이어 하기 때 지금 주소로 바꿔 준다
+  useEffect(() => {
+    if (!candidates || !photo?.libraryId) return
+    const now = candidates.find((c) => c.libraryId === photo.libraryId)
+    if (!now) setPhoto(null)
+    else if (now.file !== photo.file) setPhoto(now)
+  }, [candidates, photo])
 
   // 지난번에 하던 것 불러오기
   useEffect(() => {
@@ -154,6 +164,7 @@ export function FollowFlow({ person, level, onExit, onHome }: Props) {
       body = (
         <PhotoStep
           person={person}
+          candidates={candidates}
           onDone={(p) => {
             setPhoto(p)
             next()

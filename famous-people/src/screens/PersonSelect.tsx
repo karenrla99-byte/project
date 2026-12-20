@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { BackButton, ScreenTitle, SpeakButton } from '../components/common'
-import { GROUPS, PEOPLE } from '../data/people'
+import { GROUPS } from '../data/people'
+import { usePeople } from '../lib/people'
 import type { GroupId, Person } from '../data/types'
 import { useSettings } from '../lib/settings'
 
@@ -11,9 +12,10 @@ interface Props {
 
 export function PersonSelect({ onPick, onBack }: Props) {
   const { settings } = useSettings()
+  const { people } = usePeople()
   const [group, setGroup] = useState<GroupId | 'all'>('all')
 
-  const visible = PEOPLE.filter((p) => !settings.hiddenPeople.includes(p.id))
+  const visible = people.filter((p) => !settings.hiddenPeople.includes(p.id))
   const usedGroups = GROUPS.filter((g) => visible.some((p) => p.groups.includes(g.id)))
   const shown = group === 'all' ? visible : visible.filter((p) => p.groups.includes(group))
 

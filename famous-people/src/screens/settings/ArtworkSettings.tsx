@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { PEOPLE } from '../../data/people'
 import type { Person } from '../../data/types'
+import { usePeople } from '../../lib/people'
 import { deleteArtwork, getArtwork, readImageSize, saveArtwork, useArtwork, type ArtworkRecord } from '../../lib/artwork'
 
 const MIN_W = 1600
@@ -130,6 +130,7 @@ function ArtworkRow({ person }: { person: Person }) {
 
 /** 대표 그림 올리기 (정은 선생님이 직접 그린 4:3 PNG, 1600×1200px 이상) */
 export function ArtworkSettings() {
+  const { people } = usePeople()
   return (
     <section>
       <h2>🖼️ 대표 그림 (퍼즐·뒷장)</h2>
@@ -137,7 +138,7 @@ export function ArtworkSettings() {
         직접 그린 4:3 PNG (1600×1200px 이상)를 올려요. 그림이 있으면 퍼즐 단계가 나오고, 없으면 건너뛰어요. 그림은 이
         브라우저에만 저장돼요.
       </p>
-      {PEOPLE.map((p) => (
+      {people.map((p) => (
         <ArtworkRow key={p.id} person={p} />
       ))}
     </section>

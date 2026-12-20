@@ -1,16 +1,20 @@
 import { useState } from 'react'
 import { ScreenTitle } from '../../components/common'
 import type { Person, PhotoCandidate } from '../../data/types'
+import { photoCredit } from './render'
 
 interface Props {
   person: Person
+  /** 데이터 사진 + 사진 보관함 (undefined = 읽는 중) */
+  candidates: PhotoCandidate[] | undefined
   onDone: (photo: PhotoCandidate | null) => void
 }
 
 /** 후보 6장 중 1장 고르기 + "이 사람이 맞아요" 확인 */
-export function PhotoStep({ person, onDone }: Props) {
+export function PhotoStep({ person, candidates, onDone }: Props) {
   const [picked, setPicked] = useState<PhotoCandidate | null>(null)
-  const candidates = person.photos.slice(0, 6)
+
+  if (!candidates) return <p className="empty">사진을 불러오는 중이에요…</p>
 
   if (candidates.length === 0) {
     return (
@@ -35,7 +39,7 @@ export function PhotoStep({ person, onDone }: Props) {
         <figure className="photo-confirm">
           <img src={picked.file} alt={`${person.name} 사진 후보`} />
           <figcaption>
-            출처: {picked.source} · {picked.author} · {picked.license}
+            출처: {photoCredit(picked)}
           </figcaption>
         </figure>
         <div className="btn-pair">
@@ -57,6 +61,7 @@ export function PhotoStep({ person, onDone }: Props) {
         {candidates.map((p) => (
           <button key={p.file} type="button" className="photo-card" onClick={() => setPicked(p)}>
             <img src={p.file} alt="사진 후보" />
+            <span className="photo-credit">출처: {p.source}</span>
           </button>
         ))}
       </div>

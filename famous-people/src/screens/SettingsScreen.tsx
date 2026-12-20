@@ -1,13 +1,18 @@
 import { useState, type ReactNode } from 'react'
 import { BackButton } from '../components/common'
 import { PinPad } from '../components/PinPad'
-import { PEOPLE } from '../data/people'
 import { useSettings, type ControlPosition, type FontScale, type SpeechMode } from '../lib/settings'
 import { canSpeak, speak } from '../lib/speech'
 import { HELP_LEVELS } from '../data/levels'
 import { ArtworkSettings } from './settings/ArtworkSettings'
 import { BackupReminder, BackupSettings, useUnbackedCount } from './settings/BackupSettings'
 import { SheetsGallery } from './settings/SheetsGallery'
+import { PeopleSettings } from './settings/PeopleSettings'
+import { PersonEditor } from './settings/PersonEditor'
+import { PhotoLibrary } from './settings/PhotoLibrary'
+import type { Person } from '../data/types'
+import { newPersonId, usePeople } from '../lib/people'
+import { usePhotoRecords } from '../lib/photos'
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -39,11 +44,34 @@ export function SettingsScreen({ onBack }: { onBack: () => void }) {
   const [draftPin, setDraftPin] = useState('')
   const [pinMsg, setPinMsg] = useState('')
 
-  const togglePerson = (id: string) => {
-    const hidden = settings.hiddenPeople.includes(id)
-      ? settings.hiddenPeople.filter((x) => x !== id)
-      : [...settings.hiddenPeople, id]
-    update({ hiddenPeople: hidden })
+  const { people } = usePeople()
+  const photos = usePhotoRecords()
+  /** undefined = 편집 안 함, null = 새 인물 */
+  const [editing, setEditing] = useState<Person | null | undefined>(undefined)
+  const [newId, setNewId] = useState(newPersonId)
+  const [photoPerson, setPhotoPerson] = useState('')
+  const [savedMsg, setSavedMsg] = useState('')
+
+  const jump = (id: string) => requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }))
+
+  if (editing !== undefined) {
+    return (
+      <PersonEditor
+        person={editing ?? undefined}
+        newId={newId}
+        onCancel={() => {
+          setEditing(undefined)
+          jump('people')
+        }}
+        onSaved={(p) => {
+          setEditing(undefined)
+          setNewId(newPersonId())
+          setPhotoPerson(p.id)
+          setSavedMsg(`${p.name} 저장했어요. ✅ 사진은 아래 사진 보관함에서, 대표 그림은 대표 그림 칸에서 넣어요.`)
+          jump('people')
+        }}
+      />
+    )
   }
 
   return (
@@ -135,21 +163,24 @@ export function SettingsScreen({ onBack }: { onBack: () => void }) {
         </Row>
       </section>
 
-      <section>
-        <h2>보이는 인물</h2>
-        <div className="chip-row">
-          {PEOPLE.map((p) => {
-            const on = !settings.hiddenPeople.includes(p.id)
-            return (
-              <button key={p.id} type="button" className={on ? 'chip on' : 'chip'} onClick={() => togglePerson(p.id)}>
-                {on ? '✅' : '⬜'} {p.name}
-                {p.needsCheck && <span className="todo-badge">확인 필요</span>}
-              </button>
-            )
-          })}
-        </div>
-        <p className="set-note">인물 추가·수정과 사진 보관함은 다음 단계에서 만들어요.</p>
-      </section>
+      <PeopleSettings
+        photos={photos}
+        onEdit={(p) => {
+          setSavedMsg('')
+          setEditing(p)
+        }}
+        onPhotos={(id) => {
+          setPhotoPerson(id)
+          jump('photos')
+        }}
+      />
+      {savedMsg && (
+        <p className="saved-msg" role="status">
+          {savedMsg}
+        </p>
+      )}
+
+      <PhotoLibrary people={people} records={photos} personId={photoPerson} onPersonChange={setPhotoPerson} />
 
       <ArtworkSettings />
 
