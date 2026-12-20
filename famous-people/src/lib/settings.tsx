@@ -18,6 +18,8 @@ export interface Settings {
   /** 진짜 검색(구글·네이버 링크) — 기본 끔 */
   realSearch: boolean
   padletUrl: string
+  /** 연습 검색에서 위키미디어 공용 사진 찾기 보이기 */
+  practicePhotos: boolean
   /** 숨긴 인물 id */
   hiddenPeople: string[]
 }
@@ -31,6 +33,7 @@ const DEFAULTS: Settings = {
   controlPosition: 'default',
   realSearch: false,
   padletUrl: '',
+  practicePhotos: true,
   hiddenPeople: [],
 }
 

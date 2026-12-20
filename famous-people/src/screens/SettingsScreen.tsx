@@ -99,6 +99,17 @@ export function SettingsScreen({ onBack }: { onBack: () => void }) {
             onChange={(v) => update({ realSearch: v === 'on' })}
           />
         </Row>
+        <Row label="연습 검색 사진 (위키미디어 공용)">
+          <Seg
+            value={settings.practicePhotos ? 'on' : 'off'}
+            options={[
+              ['on', '보이기'],
+              ['off', '숨기기'],
+            ]}
+            onChange={(v) => update({ practicePhotos: v === 'on' })}
+          />
+          <span className="set-note">공용 사진은 걸러지지 않은 검색이에요. 수업 전에 한번 찾아봐 주세요.</span>
+        </Row>
         <Row label="패들릿 주소">
           <input
             type="url"

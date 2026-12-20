@@ -4,7 +4,7 @@ import { SettingsGate } from './components/SettingsGate'
 import type { HelpLevel, Person } from './data/types'
 import { stopSpeaking } from './lib/speech'
 import { requestPersistentStorage } from './lib/storage'
-import { ComingSoon } from './screens/ComingSoon'
+import { SearchFlow } from './screens/search/SearchFlow'
 import { CopyrightLesson } from './screens/copyright/CopyrightLesson'
 import { FollowFlow } from './screens/follow/FollowFlow'
 import { HelpLevelSelect } from './screens/HelpLevelSelect'
@@ -81,10 +81,12 @@ export default function App() {
       break
     case 'search':
       screen = (
-        <ComingSoon
-          title={`${route.topic.label} 찾기`}
-          detail="검색어 만들기 → 연습 검색 (7단계에서 만들어요)"
-          onBack={() => go({ name: 'topics', level: route.level })}
+        <SearchFlow
+          key={route.topic.id}
+          topic={route.topic}
+          level={route.level}
+          onExit={() => go({ name: 'topics', level: route.level })}
+          onHome={home}
         />
       )
       break
