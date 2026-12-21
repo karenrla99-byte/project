@@ -12,15 +12,14 @@ export function TopicSelect({ onPick, onBack }: Props) {
   return (
     <div className="screen">
       <BackButton onClick={onBack} />
-      <ScreenTitle speech="어떤 사람을 찾아볼까요? 하나를 골라요.">어떤 사람을 찾아볼까요?</ScreenTitle>
+      <ScreenTitle speech={`어떤 사람을 찾아볼까요? ${TOPICS.map((t) => t.label).join(", ")}.`}>어떤 사람을 찾아볼까요?</ScreenTitle>
       <div className="btn-grid">
         {TOPICS.map((t, i) => (
           <BigButton
             key={t.id}
-            emoji={t.emoji}
             label={t.label}
             color={COLORS[i]}
-            speech={`${t.label} 찾아볼래요`}
+            noSpeak
             onClick={() => onPick(t)}
           />
         ))}

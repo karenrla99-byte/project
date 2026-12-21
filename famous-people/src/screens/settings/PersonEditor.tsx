@@ -91,7 +91,7 @@ export function PersonEditor({ person, newId, onSaved, onCancel }: Props) {
   return (
     <div className="screen settings person-editor">
       <BackButton onClick={cancel} label="취소" />
-      <h1>✏️ {title}</h1>
+      <h1>{title}</h1>
       <p className="set-note">
         날짜·기록 같은 사실은 확인한 것만 적어요. 확인 전이면 "TODO: 확인 필요"라고 적고 아래 <b>확인 필요</b>를 켜 두세요. 고친
         내용은 이 브라우저에 저장되고 백업 파일에 함께 들어가요. <span className="pe-need">*</span> 는 꼭 채울 칸이에요.
@@ -145,7 +145,7 @@ export function PersonEditor({ person, newId, onSaved, onCancel }: Props) {
         </Field>
         {canSpeak() && storyCount > 0 && (
           <button type="button" className="small-btn" onClick={() => speak(f.story.split('\n').join(' '))}>
-            🔊 들어 보기
+            들어 보기
           </button>
         )}
       </section>
@@ -158,7 +158,7 @@ export function PersonEditor({ person, newId, onSaved, onCancel }: Props) {
         </p>
         <div>
           <button type="button" className="small-btn" onClick={() => setF(fillDefaults(f, otherNames))}>
-            ✨ 기본 정보로 빈칸 채우기
+            기본 정보로 빈칸 채우기
           </button>
           <span className="set-note"> 비어 있는 칸만 채워요. 틀린 보기·한 일·멋진 점은 직접 적어 주세요.</span>
         </div>
@@ -223,7 +223,7 @@ export function PersonEditor({ person, newId, onSaved, onCancel }: Props) {
           <textarea className="text-area" rows={3} value={f.references} onChange={(e) => set('references', e.target.value)} />
         </Field>
         <button type="button" className={f.needsCheck ? 'small-btn on' : 'small-btn'} onClick={() => set('needsCheck', !f.needsCheck)} aria-pressed={f.needsCheck}>
-          {f.needsCheck ? '☑️' : '⬜'} 아직 사실 확인이 필요해요 (설정에 "확인 필요" 표시)
+          {f.needsCheck ? '✓' : ''} 아직 사실 확인이 필요해요 (설정에 "확인 필요" 표시)
         </button>
       </section>
 
@@ -240,7 +240,7 @@ export function PersonEditor({ person, newId, onSaved, onCancel }: Props) {
       {warns.length > 0 && (
         <div className="form-warns">
           {warns.map((w) => (
-            <div key={w}>💡 {w}</div>
+            <div key={w}>{w}</div>
           ))}
         </div>
       )}
@@ -248,7 +248,7 @@ export function PersonEditor({ person, newId, onSaved, onCancel }: Props) {
 
       <div className="pe-actions">
         <button type="button" className="next-btn" onClick={() => void save()} disabled={saving}>
-          💾 저장하기
+          저장하기
         </button>
         <button type="button" className="sub-btn" onClick={cancel}>
           취소

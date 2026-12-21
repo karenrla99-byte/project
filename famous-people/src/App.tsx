@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Footer, FullscreenButton } from './components/common'
+import { Icon } from './components/Icon'
 import { SettingsGate } from './components/SettingsGate'
 import type { HelpLevel, Person } from './data/types'
 import { stopSpeaking } from './lib/speech'
@@ -104,13 +105,13 @@ export default function App() {
         <FullscreenButton />
         {route.name !== 'home' && route.name !== 'settings' && (
           <button type="button" className="corner-btn home-btn" onClick={home} aria-label="처음으로">
-            <span aria-hidden>🏠</span>
+            <Icon name="home" />
             <span className="corner-label">처음</span>
           </button>
         )}
         {route.name !== 'settings' && (
           <button type="button" className="corner-btn settings-btn" onClick={() => setGateOpen(true)} aria-label="설정">
-            <span aria-hidden>⚙️</span>
+            <Icon name="gear" />
             <span className="corner-label">설정</span>
           </button>
         )}

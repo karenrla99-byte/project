@@ -23,7 +23,7 @@ export function BackupReminder({ count, onBackup }: { count: number; onBackup: (
   return (
     <div className="backup-banner" role="status">
       <span>
-        💾 백업하지 않은 소개서가 <b>{count}장</b> 있어요. 수업이 끝났으면 백업할까요?
+        백업하지 않은 소개서가 <b>{count}장</b> 있어요. 수업이 끝났으면 백업할까요?
       </span>
       <button type="button" className="small-btn" onClick={onBackup}>
         지금 백업하기
@@ -44,7 +44,7 @@ export function BackupSettings({ onDone }: { onDone: () => void }) {
     setMsg('')
     try {
       downloadBlob(await exportBackup(), `빛나는사람들-백업-${today()}.zip`)
-      setMsg('백업 파일을 저장했어요. USB나 드라이브에 옮겨 두면 안전해요. ✅')
+      setMsg('백업 파일을 저장했어요. USB나 드라이브에 옮겨 두면 안전해요.')
       onDone()
     } catch {
       setMsg('백업 파일을 만들지 못했어요.')
@@ -60,7 +60,7 @@ export function BackupSettings({ onDone }: { onDone: () => void }) {
     setMsg('')
     try {
       const r = await importBackup(file, { settings: withSettings })
-      setMsg(`불러왔어요. 소개서 ${r.sheets}장, 대표 그림 ${r.artworks}개, 사진 ${r.photos}장, 인물 ${r.people}명${r.settings ? ', 설정' : ''}. ✅`)
+      setMsg(`불러왔어요. 소개서 ${r.sheets}장, 대표 그림 ${r.artworks}개, 사진 ${r.photos}장, 인물 ${r.people}명${r.settings ? ', 설정' : ''}.`)
       onDone()
       // 설정을 바꿨으면 새로 읽기
       if (r.settings) setTimeout(() => window.location.reload(), 1200)
@@ -73,7 +73,7 @@ export function BackupSettings({ onDone }: { onDone: () => void }) {
 
   return (
     <section id="backup">
-      <h2>💾 백업</h2>
+      <h2>백업</h2>
       <p className="set-note">
         브라우저 저장은 임시예요. 컴퓨터를 정리하거나 브라우저 기록을 지우면 사라질 수 있어요. 진짜 보관은 백업 파일로 해요. (설정, 대표 그림,
         사진 보관함, 완성 소개서가 들어가요)
@@ -81,13 +81,13 @@ export function BackupSettings({ onDone }: { onDone: () => void }) {
       <p className="set-note">마지막 백업: {last ? fmt(last) : '아직 없어요'}</p>
       <div className="deco-row">
         <button type="button" className="small-btn" onClick={doExport} disabled={!!busy}>
-          💾 백업 파일 내보내기
+          백업 파일 내보내기
         </button>
         <button type="button" className="small-btn" onClick={() => input.current?.click()} disabled={!!busy}>
-          📂 백업 불러오기
+          백업 불러오기
         </button>
         <button type="button" className={withSettings ? 'small-btn on' : 'small-btn'} aria-pressed={withSettings} onClick={() => setWithSettings(!withSettings)}>
-          {withSettings ? '✅' : '⬜'} 설정도 불러오기
+          {withSettings ? '' : ''} 설정도 불러오기
         </button>
       </div>
       {(busy || msg) && <p className="set-note">{busy || msg}</p>}

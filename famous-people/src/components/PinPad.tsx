@@ -40,7 +40,7 @@ export function PinPad({ title, message, onSubmit, onCancel }: Props) {
             </button>
           ))}
           <button type="button" className="pin-sub" onClick={() => setValue(value.slice(0, -1))}>
-            ⌫
+            
           </button>
           <button type="button" onClick={() => press('0')}>
             0

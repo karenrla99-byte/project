@@ -106,10 +106,10 @@ export function PuzzleStep({ person, level, artwork, onDone }: Props) {
   if (error) {
     return (
       <>
-        <ScreenTitle speech="퍼즐 그림을 열 수 없어요.">🧩 퍼즐 맞추기</ScreenTitle>
+        <ScreenTitle speech="퍼즐 그림을 열 수 없어요.">퍼즐 맞추기</ScreenTitle>
         <p className="step-note">그림을 열 수 없어요. 선생님께 말해요.</p>
         <button type="button" className="next-btn" onClick={onDone}>
-          넘어가기 ▶
+          넘어가기
         </button>
       </>
     )
@@ -122,7 +122,7 @@ export function PuzzleStep({ person, level, artwork, onDone }: Props) {
   return (
     <>
       <ScreenTitle speech={done ? `퍼즐 완성! ${artwork.caption}` : '퍼즐을 맞춰요. 조각을 끌어서 그림판에 놓아요.'}>
-        🧩 {done ? '퍼즐 완성!' : '퍼즐을 맞춰요'}
+        {done ? '퍼즐 완성!' : '퍼즐을 맞춰요'}
       </ScreenTitle>
 
       <div className="puzzle-wrap" ref={wrapRef}>
@@ -133,7 +133,7 @@ export function PuzzleStep({ person, level, artwork, onDone }: Props) {
           style={{ width: boardW, height: (boardW * 3) / 4 }}
           onClick={(e) => selected !== null && tryPlace(selected, e.clientX, e.clientY)}
         >
-          {!set && <div className="puzzle-loading">조각을 만들고 있어요… ✂️</div>}
+          {!set && <div className="puzzle-loading">조각을 만들고 있어요…</div>}
           {set && !done && showSketch && (
             <img className={`puzzle-sketch level-${level}`} src={set.sketch} alt="" draggable={false} />
           )}
@@ -181,7 +181,7 @@ export function PuzzleStep({ person, level, artwork, onDone }: Props) {
                 })}
             {level === 'high' && set && (
               <button type="button" className="hint-btn peek-btn" onClick={() => setPeek(true)} disabled={peek}>
-                {peek ? '👀 보는 중…' : '💡 밑그림 3초 보기'}
+                {peek ? '보는 중…' : '밑그림 3초 보기'}
               </button>
             )}
           </div>
@@ -189,7 +189,7 @@ export function PuzzleStep({ person, level, artwork, onDone }: Props) {
         {done && (
           <div className="got-piece puzzle-done-panel" role="status">
             <span className="got-piece-icon" aria-hidden>
-              🎉
+              
             </span>
             <div>
               <div className="got-title">{person.name} 퍼즐 완성!</div>
@@ -197,7 +197,7 @@ export function PuzzleStep({ person, level, artwork, onDone }: Props) {
             </div>
             <SpeakButton text={artwork.caption} />
             <button type="button" className="next-btn" onClick={onDone}>
-              다음 ▶
+              다음
             </button>
           </div>
         )}
@@ -205,7 +205,7 @@ export function PuzzleStep({ person, level, artwork, onDone }: Props) {
 
       {message && !done && (
         <div className="hint-box" role="status">
-          <span aria-hidden>💡</span> {message}
+          <span aria-hidden></span> {message}
         </div>
       )}
 

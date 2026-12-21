@@ -52,7 +52,7 @@ export function QuizStep({ person, onDone }: Props) {
           const got = i < index || (i === index && solved)
           return (
             <span key={i} className={got ? 'slot got' : i === index ? 'slot now' : 'slot'} aria-hidden>
-              {got ? '🧩' : i + 1}
+              {got ? '✓' : i + 1}
             </span>
           )
         })}
@@ -84,7 +84,7 @@ export function QuizStep({ person, onDone }: Props) {
 
       {showHint && (
         <div className="hint-box" role="status">
-          <span aria-hidden>💡</span> 다시 골라 볼까요? <b>{q.hint}</b>
+          <span aria-hidden></span> 다시 골라 볼까요? <b>{q.hint}</b>
           <SpeakButton text={q.hint} />
         </div>
       )}
@@ -92,7 +92,7 @@ export function QuizStep({ person, onDone }: Props) {
       {solved && (
         <div className="got-piece" role="status">
           <span className="got-piece-icon" aria-hidden>
-            🧩
+            
           </span>
           <div>
             <div className="got-title">딩동댕! 조각을 얻었어요</div>
@@ -101,7 +101,7 @@ export function QuizStep({ person, onDone }: Props) {
             </div>
           </div>
           <button type="button" className="next-btn" onClick={next}>
-            {index + 1 >= person.quiz.length ? '소개서 만들러 가기 ▶' : '다음 문제 ▶'}
+            {index + 1 >= person.quiz.length ? '소개서 만들러 가기' : '다음 문제'}
           </button>
         </div>
       )}

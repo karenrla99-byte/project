@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
-import { BackButton } from '../../components/common'
+import { BackButton, Progress } from '../../components/common'
+import { Icon } from '../../components/Icon'
 import type { Topic } from '../../data/levels'
 import { ERAS, PLACES, TOPIC_WORDS, type EraId, type PlaceId } from '../../data/searchWords'
 import type { GroupId, HelpLevel, Person } from '../../data/types'
@@ -34,25 +35,25 @@ type Step =
   | 'done'
 const ALL_STEPS: Step[] = ['narrow', 'words', 'check', 'name', 'practice', 'real', 'photo', 'verify', 'source', 'write', 'self', 'decorate', 'maker', 'done']
 const STEP_INFO: Record<Step, { emoji: string; label: string }> = {
-  narrow: { emoji: '🎯', label: '좁히기' },
-  words: { emoji: '🧱', label: '검색어' },
-  check: { emoji: '🚦', label: '점검' },
-  name: { emoji: '🙋', label: '이름' },
-  practice: { emoji: '🔎', label: '연습 검색' },
-  real: { emoji: '🌐', label: '진짜 검색' },
-  photo: { emoji: '🖼️', label: '사진' },
-  verify: { emoji: '✅', label: '확인' },
-  source: { emoji: '📝', label: '출처' },
-  write: { emoji: '✏️', label: '쓰기' },
-  self: { emoji: '🪞', label: '점검표' },
-  decorate: { emoji: '🎨', label: '꾸미기' },
-  maker: { emoji: '✍️', label: '만든 이' },
-  done: { emoji: '🎉', label: '완성' },
+  narrow: { emoji: '', label: '좁히기' },
+  words: { emoji: '', label: '검색어' },
+  check: { emoji: '', label: '점검' },
+  name: { emoji: '', label: '이름' },
+  practice: { emoji: '', label: '연습 검색' },
+  real: { emoji: '', label: '진짜 검색' },
+  photo: { emoji: '', label: '사진' },
+  verify: { emoji: '', label: '확인' },
+  source: { emoji: '', label: '출처' },
+  write: { emoji: '', label: '쓰기' },
+  self: { emoji: '', label: '점검표' },
+  decorate: { emoji: '', label: '꾸미기' },
+  maker: { emoji: '', label: '만든 이' },
+  done: { emoji: '', label: '완성' },
 }
 const PHASES: { label: string; steps: Step[] }[] = [
-  { label: '① 찾기', steps: ['narrow', 'words', 'check', 'name', 'practice', 'real'] },
-  { label: '② 확인·쓰기', steps: ['photo', 'verify', 'source', 'write', 'self'] },
-  { label: '③ 꾸미기', steps: ['decorate', 'maker', 'done'] },
+  { label: '찾기', steps: ['narrow', 'words', 'check', 'name', 'practice', 'real'] },
+  { label: '확인·쓰기', steps: ['photo', 'verify', 'source', 'write', 'self'] },
+  { label: '꾸미기', steps: ['decorate', 'maker', 'done'] },
 ]
 
 /** 주제 → 소개서 분야 */
@@ -71,7 +72,7 @@ const NO_PERSON = { id: '__none__', name: '' } as Person
 
 const EMPTY_FIELDS: WriteFields = { name: '', birth: '', birthPlace: '', job: '', deed: '', great: '' }
 
-/** [🙋 도와주세요] → 선생님을 불러요 */
+/** [도와주세요] → 선생님을 불러요 */
 function HelpButton() {
   const { say } = useSettings()
   const [open, setOpen] = useState(false)
@@ -85,13 +86,14 @@ function HelpButton() {
           say('선생님, 도와주세요!')
         }}
       >
-        🙋 도와주세요
+        <Icon name="help" />
+        도와주세요
       </button>
       {open && (
         <div className="modal-backdrop" onClick={() => setOpen(false)}>
           <div className="modal help-call" role="alertdialog" aria-label="선생님을 불러요" onClick={(e) => e.stopPropagation()}>
             <div className="help-call-emoji" aria-hidden>
-              🙋
+              
             </div>
             <div className="help-call-text">선생님을 불러요!</div>
             <p>손을 들고 기다려요. 선생님이 곧 와요.</p>
@@ -257,9 +259,9 @@ export function SearchFlow({ topic, level, onExit, onHome }: Props) {
         // 출처 없이 완성할 수 없다
         body = (
           <>
-            <p className="hint-box">✋ 출처를 다 채워야 소개서를 만들 수 있어요.</p>
+            <p className="hint-box">출처를 다 채워야 소개서를 만들 수 있어요.</p>
             <button type="button" className="next-btn" onClick={() => goTo('source')}>
-              📝 출처 쓰러 가기
+              출처 쓰러 가기
             </button>
           </>
         )
@@ -272,7 +274,7 @@ export function SearchFlow({ topic, level, onExit, onHome }: Props) {
           level={level}
           onSaved={() => {}}
           onAgain={onExit}
-          againLabel="🔎 다른 사람 찾기"
+          againLabel="다른 사람 찾기"
           onHome={onHome}
         />
       )
@@ -287,23 +289,7 @@ export function SearchFlow({ topic, level, onExit, onHome }: Props) {
     <div className="screen follow search">
       <div className="follow-top">
         <BackButton onClick={back_} label={idx === 0 ? '주제 고르기' : '뒤로'} />
-        <div className="stepper-wrap">
-          <div className="phase-row" aria-label="큰 단계">
-            {PHASES.map((p) => (
-              <span key={p.label} className={p === phase ? 'phase now' : PHASES.indexOf(p) < PHASES.indexOf(phase) ? 'phase done' : 'phase'}>
-                {p.label}
-              </span>
-            ))}
-          </div>
-          <ol className="stepper" aria-label="진행 단계">
-            {phaseSteps.map((s, i) => (
-              <li key={s} className={i < pi ? 'done' : i === pi ? 'now' : ''} aria-current={i === pi ? 'step' : undefined}>
-                <span aria-hidden>{i < pi ? '✅' : STEP_INFO[s].emoji}</span>
-                <span className="stepper-label">{STEP_INFO[s].label}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
+        <Progress index={pi} total={phaseSteps.length} label={`${phase.label} · ${STEP_INFO[step].label}`} />
         <HelpButton />
       </div>
       {body}

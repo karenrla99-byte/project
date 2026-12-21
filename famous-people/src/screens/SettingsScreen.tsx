@@ -68,7 +68,7 @@ export function SettingsScreen({ onBack }: { onBack: () => void }) {
           setEditing(undefined)
           setNewId(newPersonId())
           setPhotoPerson(p.id)
-          setSavedMsg(`${p.name} 저장했어요. ✅ 사진은 아래 사진 보관함에서, 대표 그림은 대표 그림 칸에서 넣어요.`)
+          setSavedMsg(`${p.name} 저장했어요. 사진은 아래 사진 보관함에서, 대표 그림은 대표 그림 칸에서 넣어요.`)
           jump('people')
         }}
       />
@@ -78,7 +78,7 @@ export function SettingsScreen({ onBack }: { onBack: () => void }) {
   return (
     <div className="screen settings">
       <BackButton onClick={onBack} label="나가기" />
-      <h1>⚙️ 선생님 설정</h1>
+      <h1>선생님 설정</h1>
       <BackupReminder count={unbacked} onBackup={() => document.getElementById('backup')?.scrollIntoView({ behavior: 'smooth' })} />
 
       <section>
@@ -147,7 +147,7 @@ export function SettingsScreen({ onBack }: { onBack: () => void }) {
           />
           {canSpeak() ? (
             <button type="button" className="small-btn" onClick={() => speak('안녕하세요. 빛나는 사람들입니다.')}>
-              🔊 소리 시험
+              소리 시험
             </button>
           ) : (
             <span className="warn">이 브라우저는 읽어 주기를 지원하지 않아요.</span>
@@ -216,7 +216,7 @@ export function SettingsScreen({ onBack }: { onBack: () => void }) {
       <section>
         <h2>비밀번호</h2>
         <button type="button" className="small-btn" onClick={() => setChangingPin('new')}>
-          🔑 비밀번호 바꾸기
+          비밀번호 바꾸기
         </button>
         {pinMsg && <span className="set-note"> {pinMsg}</span>}
       </section>

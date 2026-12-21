@@ -44,7 +44,7 @@ function ArtworkRow({ person }: { person: Person }) {
         height,
         updatedAt: Date.now(),
       })
-      setMsg(sizeWarning(width, height) || '올렸어요. ✅')
+      setMsg(sizeWarning(width, height) || '올렸어요.')
     } catch {
       setMsg('그림을 저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요.')
     }
@@ -53,13 +53,13 @@ function ArtworkRow({ person }: { person: Person }) {
   const onLineArt = async (file: File | undefined) => {
     if (!file || !rec) return
     await saveArtwork(person.id, { ...rec, lineArt: file, updatedAt: Date.now() })
-    setMsg('선그림을 올렸어요. ✅ (색칠용 인쇄에 써요)')
+    setMsg('선그림을 올렸어요. (색칠용 인쇄에 써요)')
   }
 
   const saveCaption = async () => {
     if (!rec || rec.caption === caption.trim()) return
     await saveArtwork(person.id, { ...rec, caption: caption.trim(), updatedAt: Date.now() })
-    setMsg('설명을 저장했어요. ✅')
+    setMsg('설명을 저장했어요.')
   }
 
   const remove = async () => {
@@ -90,14 +90,14 @@ function ArtworkRow({ person }: { person: Person }) {
         />
         <div className="art-actions">
           <button type="button" className="small-btn" onClick={() => imgInput.current?.click()}>
-            🖼️ {rec ? '그림 바꾸기' : '그림 올리기'}
+            {rec ? '그림 바꾸기' : '그림 올리기'}
           </button>
           <button type="button" className="small-btn" onClick={() => lineInput.current?.click()} disabled={!rec}>
-            ✏️ {rec?.lineArt ? '선그림 바꾸기' : '선그림 올리기'}
+            {rec?.lineArt ? '선그림 바꾸기' : '선그림 올리기'}
           </button>
           {rec && (
             <button type="button" className="small-btn danger" onClick={remove}>
-              🗑️ 지우기
+              지우기
             </button>
           )}
         </div>
@@ -133,7 +133,7 @@ export function ArtworkSettings() {
   const { people } = usePeople()
   return (
     <section>
-      <h2>🖼️ 대표 그림 (퍼즐·뒷장)</h2>
+      <h2>대표 그림 (퍼즐·뒷장)</h2>
       <p className="set-note">
         직접 그린 4:3 PNG (1600×1200px 이상)를 올려요. 그림이 있으면 퍼즐 단계가 나오고, 없으면 건너뛰어요. 그림은 이
         브라우저에만 저장돼요.

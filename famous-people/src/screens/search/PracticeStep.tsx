@@ -10,16 +10,16 @@ function CompareCard() {
   return (
     <div className="lx-compare result-compare">
       <div className="lx-box ok">
-        <div className="lx-box-title">👍 좋은 결과</div>
-        <div>✅ 제목에 찾는 사람 이름이 있어요</div>
-        <div>✅ 누가 만든 곳인지 알 수 있어요</div>
-        <div>✅ 출처가 적혀 있어요</div>
+        <div className="lx-box-title">좋은 결과</div>
+        <div>제목에 찾는 사람 이름이 있어요</div>
+        <div>누가 만든 곳인지 알 수 있어요</div>
+        <div>출처가 적혀 있어요</div>
       </div>
       <div className="lx-box no">
-        <div className="lx-box-title">⚠️ 조심할 결과</div>
-        <div>🚫 "깜짝 놀랄 비밀!" 같은 말</div>
-        <div>🚫 물건을 팔아요 (광고)</div>
-        <div>🚫 누가 썼는지 몰라요</div>
+        <div className="lx-box-title">조심할 결과</div>
+        <div>"깜짝 놀랄 비밀!" 같은 말</div>
+        <div>물건을 팔아요 (광고)</div>
+        <div>누가 썼는지 몰라요</div>
       </div>
     </div>
   )
@@ -41,14 +41,14 @@ function useSearch<T>(q: string, run: (q: string) => Promise<T[]>, enabled: bool
 }
 
 function Status<T>({ load, empty }: { load: Load<T>; empty: string }) {
-  if (load.state === 'loading') return <p className="search-status">🔄 찾는 중이에요…</p>
+  if (load.state === 'loading') return <p className="search-status">찾는 중이에요…</p>
   if (load.state === 'error')
     return (
       <p className="search-status warn">
-        😢 {load.msg}. 인터넷 연결을 확인하거나 선생님께 말해요.
+        {load.msg}. 인터넷 연결을 확인하거나 선생님께 말해요.
       </p>
     )
-  if (load.items.length === 0) return <p className="search-status">🤔 {empty}</p>
+  if (load.items.length === 0) return <p className="search-status">{empty}</p>
   return null
 }
 
@@ -81,28 +81,28 @@ export function PracticeStep({ queries, showPhotos, article, photo, onArticle, o
 
   return (
     <>
-      <ScreenTitle speech="연습 검색. 위키에서 찾아봐요. 좋은 결과와 조심할 결과를 비교해요.">🔎 연습 검색 (위키)</ScreenTitle>
+      <ScreenTitle speech="연습 검색. 위키에서 찾아봐요. 좋은 결과와 조심할 결과를 비교해요.">연습 검색 (위키)</ScreenTitle>
 
       {queries.length > 1 && (
         <div className="chip-row">
           {queries.map((x, i) => (
             <button key={x} type="button" className={i === qi ? 'chip on' : 'chip'} onClick={() => setQi(i)} aria-pressed={i === qi}>
-              🔍 검색어 {i + 1}: {x}
+              검색어 {i + 1}: {x}
             </button>
           ))}
         </div>
       )}
-      {queries.length === 1 && <div className="query-show">🔍 {q}</div>}
+      {queries.length === 1 && <div className="query-show">{q}</div>}
 
       <CompareCard />
 
       {showPhotos && (
         <div className="seg search-tabs" role="tablist">
           <button type="button" role="tab" className={tab === 'text' ? 'on' : ''} aria-selected={tab === 'text'} onClick={() => setTab('text')}>
-            📖 글 찾기
+            글 찾기
           </button>
           <button type="button" role="tab" className={tab === 'photo' ? 'on' : ''} aria-selected={tab === 'photo'} onClick={() => setTab('photo')}>
-            🖼️ 사진 찾기
+            사진 찾기
           </button>
         </div>
       )}
@@ -114,15 +114,15 @@ export function PracticeStep({ queries, showPhotos, article, photo, onArticle, o
             wiki.items.map((h) => (
               <div key={h.title} className={article?.title === h.title ? 'result-card on' : 'result-card'}>
                 <div className="result-title">
-                  {article?.title === h.title && '⭐ '}
+                  {article?.title === h.title && ''}
                   {h.title}
                 </div>
                 <div className="result-snippet">{h.snippet}</div>
-                <div className="result-src">📖 한국어 위키백과</div>
+                <div className="result-src">한국어 위키백과</div>
                 <div className="result-actions">
                   <SpeakButton text={`${h.title}. ${h.snippet}`} />
                   <button type="button" className="small-btn" onClick={() => openHit(h)}>
-                    👀 열어 보기
+                    열어 보기
                   </button>
                 </div>
               </div>
@@ -150,15 +150,15 @@ export function PracticeStep({ queries, showPhotos, article, photo, onArticle, o
       )}
 
       <button type="button" className="next-btn" onClick={onNext}>
-        {article || photo ? '다 찾았어요 ▶' : '그만 찾을래요 ▶'}
+        {article || photo ? '다 찾았어요' : '그만 찾을래요'}
       </button>
 
       {open && (
         <div className="modal-backdrop" onClick={() => setOpen(null)}>
           <div className="modal article-modal" role="dialog" aria-label={open.hit.title} onClick={(e) => e.stopPropagation()}>
             <h2>{open.hit.title}</h2>
-            {open.load === 'loading' && <p className="search-status">🔄 여는 중이에요…</p>}
-            {open.load === 'error' && <p className="search-status warn">😢 글을 열지 못했어요.</p>}
+            {open.load === 'loading' && <p className="search-status">여는 중이에요…</p>}
+            {open.load === 'error' && <p className="search-status warn">글을 열지 못했어요.</p>}
             {typeof open.load === 'object' && (
               <>
                 <div className="article-body">
@@ -171,8 +171,8 @@ export function PracticeStep({ queries, showPhotos, article, photo, onArticle, o
                 </div>
                 <div className="check-list">
                   <b>스스로 확인해요</b>
-                  <div>✅ 내가 찾는 사람이 맞나요?</div>
-                  <div>✅ 제목과 내용이 맞나요?</div>
+                  <div>내가 찾는 사람이 맞나요?</div>
+                  <div>제목과 내용이 맞나요?</div>
                 </div>
               </>
             )}
@@ -186,7 +186,7 @@ export function PracticeStep({ queries, showPhotos, article, photo, onArticle, o
                     setOpen(null)
                   }}
                 >
-                  👍 이 글로 할래요
+                  이 글로 할래요
                 </button>
               )}
               <button type="button" className="sub-btn" onClick={() => setOpen(null)}>
@@ -214,7 +214,7 @@ export function PracticeStep({ queries, showPhotos, article, photo, onArticle, o
                   setOpenPhoto(null)
                 }}
               >
-                👍 이 사진 고를래요
+                이 사진 고를래요
               </button>
               <button type="button" className="sub-btn" onClick={() => setOpenPhoto(null)}>
                 닫기

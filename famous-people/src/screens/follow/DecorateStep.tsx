@@ -16,16 +16,16 @@ import {
 import { useSettings } from '../../lib/settings'
 
 const TEMPLATES: { id: TemplateId; emoji: string; name: string }[] = [
-  { id: 'news', emoji: '📰', name: '신문' },
-  { id: 'magazine', emoji: '📖', name: '잡지' },
-  { id: 'card', emoji: '🪪', name: '명함' },
+  { id: 'news', emoji: '', name: '신문' },
+  { id: 'magazine', emoji: '', name: '잡지' },
+  { id: 'card', emoji: '', name: '명함' },
 ]
 
 const BORDERS: { id: BorderId; name: string; icon: string }[] = [
-  { id: 'line', name: '선', icon: '▭' },
+  { id: 'line', name: '선', icon: '' },
   { id: 'dashed', name: '점선', icon: '┄' },
-  { id: 'stars', name: '별', icon: '★' },
-  { id: 'laurel', name: '월계관', icon: '🌿' },
+  { id: 'stars', name: '별', icon: '' },
+  { id: 'laurel', name: '월계관', icon: '' },
 ]
 
 /** 스티커는 이 순서대로 빈 자리에 붙는다 */
@@ -95,7 +95,7 @@ export function DecorateStep({ render, decor, onChange, onDone }: Props) {
 
   return (
     <>
-      <ScreenTitle speech="소개서를 꾸며요. 틀과 색, 테두리, 스티커를 골라요.">🎨 소개서를 꾸며요</ScreenTitle>
+      <ScreenTitle speech="소개서를 꾸며요. 틀과 색, 테두리, 스티커를 골라요.">소개서를 꾸며요</ScreenTitle>
 
       <div className="deco-wrap" ref={wrapRef}>
         <div className="deco-preview">
@@ -131,7 +131,7 @@ export function DecorateStep({ render, decor, onChange, onDone }: Props) {
                     height: Math.max(48, 56 * scale),
                   }}
                 >
-                  ✕
+                  
                 </button>
               )
             })}
@@ -218,19 +218,19 @@ export function DecorateStep({ render, decor, onChange, onDone }: Props) {
             aria-pressed={decor.groupDeco}
             onClick={() => set({ groupDeco: !decor.groupDeco })}
           >
-            {decor.groupDeco ? '✅' : '⬜'} 분야 장식
+            {decor.groupDeco ? '' : ''} 분야 장식
           </button>
         </div>
       </div>
 
       {message && (
         <div className="hint-box" role="status">
-          <span aria-hidden>💡</span> {message}
+          <span aria-hidden></span> {message}
         </div>
       )}
 
       <button type="button" className="next-btn" onClick={onDone}>
-        다 꾸몄어요 ▶
+        다 꾸몄어요
       </button>
     </>
   )

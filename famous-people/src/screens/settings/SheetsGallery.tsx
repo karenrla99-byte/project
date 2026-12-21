@@ -49,17 +49,17 @@ export function SheetsGallery({ onChanged }: { onChanged?: () => void }) {
 
   return (
     <section>
-      <h2>📂 완성한 소개서 ({sheets.length}장)</h2>
+      <h2>완성한 소개서 ({sheets.length}장)</h2>
       {sheets.length === 0 ? (
         <p className="set-note">아직 완성한 소개서가 없어요. 학생이 소개서를 완성하면 여기에 모여요.</p>
       ) : (
         <>
           <div className="deco-row">
             <button type="button" className="small-btn" onClick={() => setPicked(picked.length === sheets.length ? [] : sheets.map((s) => s.id))}>
-              {picked.length === sheets.length ? '⬜ 모두 풀기' : '✅ 모두 고르기'}
+              {picked.length === sheets.length ? '모두 풀기' : '모두 고르기'}
             </button>
             <button type="button" className="small-btn" disabled={!chosen.length} onClick={() => printAll('both')}>
-              🖨️ 고른 것 양면 인쇄 ({chosen.length})
+              고른 것 양면 인쇄 ({chosen.length})
             </button>
             <button type="button" className="small-btn" disabled={!chosen.length} onClick={() => printAll('front')}>
               앞장만 모아 인쇄
@@ -68,10 +68,10 @@ export function SheetsGallery({ onChanged }: { onChanged?: () => void }) {
               뒷장만 모아 인쇄
             </button>
             <button type="button" className={flip ? 'small-btn on' : 'small-btn'} aria-pressed={flip} onClick={() => setFlip(!flip)}>
-              {flip ? '✅' : '⬜'} 뒷장 방향 뒤집기
+              {flip ? '' : ''} 뒷장 방향 뒤집기
             </button>
             <button type="button" className="small-btn danger" disabled={!chosen.length} onClick={removePicked}>
-              🗑️ 고른 것 지우기
+              고른 것 지우기
             </button>
           </div>
           <div className="gallery-grid">
@@ -81,7 +81,7 @@ export function SheetsGallery({ onChanged }: { onChanged?: () => void }) {
               return (
                 <button key={s.id} type="button" className={on ? 'gallery-card on' : 'gallery-card'} onClick={() => toggle(s.id)} aria-pressed={on}>
                   <span className="gallery-check" aria-hidden>
-                    {on ? '✅' : '⬜'}
+                    {on ? '' : ''}
                   </span>
                   {data ? (
                     <Scaled width={240}>

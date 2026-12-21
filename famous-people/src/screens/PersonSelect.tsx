@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BackButton, ScreenTitle, SpeakButton } from '../components/common'
+import { BackButton, ScreenTitle } from '../components/common'
 import { GROUPS } from '../data/people'
 import { usePeople } from '../lib/people'
 import type { GroupId, Person } from '../data/types'
@@ -22,7 +22,7 @@ export function PersonSelect({ onPick, onBack }: Props) {
   return (
     <div className="screen">
       <BackButton onClick={onBack} />
-      <ScreenTitle speech="누구를 알아볼까요? 한 사람을 골라요.">누구를 알아볼까요?</ScreenTitle>
+      <ScreenTitle speech={`누구를 알아볼까요? ${shown.map((p) => p.name).join(", ")}.`}>누구를 알아볼까요?</ScreenTitle>
 
       {usedGroups.length > 1 && (
         <div className="chip-row" role="tablist">
@@ -31,7 +31,7 @@ export function PersonSelect({ onPick, onBack }: Props) {
           </button>
           {usedGroups.map((g) => (
             <button key={g.id} type="button" className={group === g.id ? 'chip on' : 'chip'} onClick={() => setGroup(g.id)}>
-              {g.emoji} {g.name}
+              {g.name}
             </button>
           ))}
         </div>
@@ -44,13 +44,12 @@ export function PersonSelect({ onPick, onBack }: Props) {
           {shown.map((p) => (
             <div key={p.id} className="person-card-wrap">
               <button type="button" className="person-card" onClick={() => onPick(p)}>
-                <span className="person-emoji" aria-hidden>
-                  {p.emoji}
+                <span className="initial" aria-hidden>
+                  {p.name.slice(0, 1)}
                 </span>
                 <span className="person-name">{p.name}</span>
                 <span className="person-line">{p.oneLine}</span>
               </button>
-              <SpeakButton text={`${p.name}. ${p.oneLine}`} />
             </div>
           ))}
         </div>

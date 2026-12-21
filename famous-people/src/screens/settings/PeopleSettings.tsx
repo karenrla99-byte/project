@@ -42,9 +42,9 @@ export function PeopleSettings({ photos, onEdit, onPhotos }: Props) {
 
   return (
     <section id="people">
-      <h2>👥 인물</h2>
+      <h2>인물</h2>
       <p className="set-note">
-        ✅ 표시한 인물만 학생 화면에 보여요. 인물을 고치거나 새로 넣을 수 있어요. 고친 내용은 이 브라우저에 저장되고 백업 파일에 함께
+        표시한 인물만 학생 화면에 보여요. 인물을 고치거나 새로 넣을 수 있어요. 고친 내용은 이 브라우저에 저장되고 백업 파일에 함께
         들어가요.
       </p>
 
@@ -63,7 +63,7 @@ export function PeopleSettings({ photos, onEdit, onPhotos }: Props) {
                   aria-pressed={st.all}
                   title={st.all ? '누르면 이 묶음을 모두 숨겨요' : '누르면 이 묶음을 모두 보여요'}
                 >
-                  {st.all ? '✅' : st.none ? '⬜' : '◩'} {g.emoji} {g.name}
+                  {st.all ? '' : st.none ? '' : ''} {g.emoji} {g.name}
                 </button>
               )
             })}
@@ -80,7 +80,7 @@ export function PeopleSettings({ photos, onEdit, onPhotos }: Props) {
           return (
             <li key={p.id} className={on ? 'people-row' : 'people-row off'}>
               <button type="button" className="people-toggle" onClick={() => setVisible([p.id], !on)} aria-pressed={on} aria-label={`${p.name} 보이기`}>
-                {on ? '✅' : '⬜'}
+                {on ? '' : ''}
               </button>
               <span className="people-emoji" aria-hidden>
                 {p.emoji}
@@ -93,15 +93,15 @@ export function PeopleSettings({ photos, onEdit, onPhotos }: Props) {
                   {builtin && edited && <span className="tag-badge">고침</span>}
                 </span>
                 <span className="people-sub">
-                  {p.groups.map((g) => GROUPS.find((x) => x.id === g)?.name).filter(Boolean).join(' · ') || '묶음 없음'} · 📷 {nPhotos}장
+                  {p.groups.map((g) => GROUPS.find((x) => x.id === g)?.name).filter(Boolean).join(' · ') || '묶음 없음'} · {nPhotos}장
                 </span>
               </span>
               <span className="people-actions">
                 <button type="button" className="small-btn" onClick={() => onEdit(p)}>
-                  ✏️ 고치기
+                  고치기
                 </button>
                 <button type="button" className="small-btn" onClick={() => onPhotos(p.id)}>
-                  📷 사진
+                  사진
                 </button>
                 {builtin && edited && (
                   <button type="button" className="small-btn" onClick={() => void reset(p)}>
@@ -110,7 +110,7 @@ export function PeopleSettings({ photos, onEdit, onPhotos }: Props) {
                 )}
                 {!builtin && (
                   <button type="button" className="small-btn danger" onClick={() => void remove(p)}>
-                    🗑 지우기
+                    지우기
                   </button>
                 )}
               </span>

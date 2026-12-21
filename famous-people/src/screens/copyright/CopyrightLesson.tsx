@@ -39,13 +39,13 @@ function Progress({ phase }: { phase: Phase }) {
           {i < cardNow ? '✓' : c.id}
         </span>
       ))}
-      <span className="lp-sep">❓</span>
+      <span className="lp-sep"></span>
       {LESSON_QUIZ.map((_, i) => (
         <span key={i} className={i < quizNow ? 'lp done q' : i === quizNow ? 'lp now q' : 'lp q'}>
-          {i < quizNow ? '⭐' : ''}
+          {i < quizNow ? '✓' : ''}
         </span>
       ))}
-      <span className={phase.name === 'stamp' ? 'lp stamp on' : 'lp stamp'}>🏅</span>
+      <span className={phase.name === 'stamp' ? 'lp stamp on' : 'lp stamp'}></span>
     </div>
   )
 }
@@ -96,7 +96,7 @@ function QuizView({ index, onNext }: { index: number; onNext: () => void }) {
 
       {tried.length > 0 && !solved && (
         <div className="hint-box" role="status">
-          <span aria-hidden>💡</span> 다시 골라 볼까요? <b>{card.key}</b>
+          <span aria-hidden></span> 다시 골라 볼까요? <b>{card.key}</b>
           <SpeakButton text={card.key} />
           <button type="button" className="small-btn" onClick={() => setPeek(true)}>
             {card.emoji} {card.id}번 카드 다시 보기
@@ -107,14 +107,14 @@ function QuizView({ index, onNext }: { index: number; onNext: () => void }) {
       {solved && (
         <div className="got-piece" role="status">
           <span className="got-piece-icon" aria-hidden>
-            ⭐
+            
           </span>
           <div>
             <div className="got-title">딩동댕!</div>
             <div>{q.praise}</div>
           </div>
           <button type="button" className="next-btn" onClick={onNext}>
-            {index + 1 >= LESSON_QUIZ.length ? '도장 받으러 가기 ▶' : '다음 문제 ▶'}
+            {index + 1 >= LESSON_QUIZ.length ? '도장 받으러 가기' : '다음 문제'}
           </button>
         </div>
       )}
@@ -136,7 +136,7 @@ function QuizView({ index, onNext }: { index: number; onNext: () => void }) {
   )
 }
 
-/** 📚 출처·저작권 배우기: 카드 7장 → 퀴즈 → 출처 박사 도장 */
+/** 출처·저작권 배우기: 카드 7장 → 퀴즈 → 출처 박사 도장 */
 export function CopyrightLesson({ onHome }: { onHome: () => void }) {
   const [phase, setPhase] = useState<Phase>({ name: 'card', i: 0 })
 
@@ -165,11 +165,11 @@ export function CopyrightLesson({ onHome }: { onHome: () => void }) {
         <div className="btn-pair">
           {phase.i > 0 && (
             <button type="button" className="sub-btn" onClick={back}>
-              ◀ 앞 카드
+              앞 카드
             </button>
           )}
           <button type="button" className="next-btn" onClick={() => go(last ? { name: 'quiz', i: 0 } : { name: 'card', i: phase.i + 1 })}>
-            {last ? '퀴즈 풀러 가기 ▶' : '다음 카드 ▶'}
+            {last ? '퀴즈 풀러 가기' : '다음 카드'}
           </button>
         </div>
       </>
@@ -185,7 +185,7 @@ export function CopyrightLesson({ onHome }: { onHome: () => void }) {
   } else {
     body = (
       <>
-        <ScreenTitle speech={`축하해요! 출처 박사 도장을 받았어요. 출처 박사 약속. ${PROMISES.join('. ')}.`}>🎉 출처 박사가 되었어요!</ScreenTitle>
+        <ScreenTitle speech={`축하해요! 출처 박사 도장을 받았어요. 출처 박사 약속. ${PROMISES.join('. ')}.`}>출처 박사가 되었어요!</ScreenTitle>
         <div className="stamp-wrap">
           <DoctorStamp />
         </div>
@@ -202,10 +202,10 @@ export function CopyrightLesson({ onHome }: { onHome: () => void }) {
         </div>
         <div className="btn-pair">
           <button type="button" className="sub-btn" onClick={() => go({ name: 'card', i: 0 })}>
-            📚 카드 다시 보기
+            카드 다시 보기
           </button>
           <button type="button" className="next-btn" onClick={onHome}>
-            🏠 처음으로
+            처음으로
           </button>
         </div>
       </>

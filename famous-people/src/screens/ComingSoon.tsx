@@ -7,7 +7,7 @@ export function ComingSoon({ title, detail, onBack }: { title: string; detail?: 
       <BackButton onClick={onBack} />
       <ScreenTitle speech={`${title}. 곧 만들어요.`}>{title}</ScreenTitle>
       <div className="coming-soon">
-        <span aria-hidden>🚧</span>
+        <span aria-hidden></span>
         <p>곧 만들어요!</p>
         {detail && <p className="coming-detail">{detail}</p>}
       </div>

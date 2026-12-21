@@ -1,7 +1,8 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { useSettings } from '../lib/settings'
+import { Icon } from './Icon'
 
-/** 🔊 읽어 주기 버튼 (읽어 주기가 꺼져 있으면 숨김) */
+/** 읽어 주기 버튼 (읽어 주기가 꺼져 있으면 숨김) */
 export function SpeakButton({ text, label = '읽어 주기' }: { text: string; label?: string }) {
   const { settings, say } = useSettings()
   if (settings.speechMode === 'off') return null
@@ -16,7 +17,7 @@ export function SpeakButton({ text, label = '읽어 주기' }: { text: string; l
         say(text)
       }}
     >
-      🔊
+      <Icon name="speaker" size={24} />
     </button>
   )
 }
@@ -38,6 +39,8 @@ export function ScreenTitle({ children, speech }: { children: ReactNode; speech:
 
 interface BigButtonProps {
   emoji?: string
+  /** 이모지 대신 그리는 그림 */
+  icon?: ReactNode
   label: string
   sub?: string
   onClick: () => void
@@ -45,19 +48,22 @@ interface BigButtonProps {
   selected?: boolean
   /** 읽어 줄 글 (기본: label + sub) */
   speech?: string
+  /** 화면 제목이 보기를 다 읽어 주면 카드마다 읽기 단추를 두지 않는다 */
+  noSpeak?: boolean
 }
 
 /** 큰 그림 버튼 (최소 80px) */
-export function BigButton({ emoji, label, sub, onClick, color = 'yellow', selected, speech }: BigButtonProps) {
+export function BigButton({ emoji, icon, label, sub, onClick, color = 'yellow', selected, speech, noSpeak }: BigButtonProps) {
   const text = speech ?? [label, sub].filter(Boolean).join('. ')
   return (
     <div className={`big-btn-wrap color-${color}${selected ? ' selected' : ''}`}>
       <button type="button" className="big-btn" onClick={onClick} aria-pressed={selected}>
-        {emoji && <span className="big-btn-emoji" aria-hidden>{emoji}</span>}
+        {icon}
+        {!icon && emoji && <span className="big-btn-emoji" aria-hidden>{emoji}</span>}
         <span className="big-btn-label">{label}</span>
         {sub && <span className="big-btn-sub">{sub}</span>}
       </button>
-      <SpeakButton text={text} />
+      {!noSpeak && <SpeakButton text={text} />}
     </div>
   )
 }
@@ -65,7 +71,8 @@ export function BigButton({ emoji, label, sub, onClick, color = 'yellow', select
 export function BackButton({ onClick, label = '뒤로' }: { onClick: () => void; label?: string }) {
   return (
     <button type="button" className="back-btn" onClick={onClick}>
-      ◀ {label}
+      <Icon name="back" size={26} />
+      {label}
     </button>
   )
 }
@@ -104,8 +111,26 @@ export function FullscreenButton() {
   }
   return (
     <button type="button" className="corner-btn" onClick={toggle} aria-label={isFull ? '전체화면 끝내기' : '전체화면'}>
-      <span aria-hidden>{isFull ? '🗗' : '⛶'}</span>
+      <Icon name={isFull ? 'shrink' : 'expand'} />
       <span className="corner-label">{isFull ? '작게' : '크게'}</span>
     </button>
+  )
+}
+
+/** 진행 막대: 단계 이름 + 몇 번째인지 (단계 목록 대신) */
+export function Progress({ index, total, label }: { index: number; total: number; label: string }) {
+  const pct = Math.round(((index + 1) / total) * 100)
+  return (
+    <div className="progress" role="progressbar" aria-valuemin={1} aria-valuemax={total} aria-valuenow={index + 1} aria-label={`${total}단계 중 ${index + 1}단계: ${label}`}>
+      <div className="progress-text">
+        <span className="progress-label">{label}</span>
+        <span className="progress-count">
+          {index + 1} / {total}
+        </span>
+      </div>
+      <div className="progress-track">
+        <div className="progress-fill" style={{ width: `${pct}%` }} />
+      </div>
+    </div>
   )
 }

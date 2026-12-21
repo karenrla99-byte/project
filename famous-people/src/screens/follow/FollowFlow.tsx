@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { BackButton } from '../../components/common'
+import { BackButton, Progress } from '../../components/common'
 import type { HelpLevel, Person, PhotoCandidate } from '../../data/types'
 import { useArtwork } from '../../lib/artwork'
 import { idbDelete, idbGet, idbPut } from '../../lib/db'
@@ -20,14 +20,14 @@ import type { FollowResult, SheetAnswers } from './types'
 type Step = 'story' | 'quiz' | 'fill' | 'puzzle' | 'photo' | 'decorate' | 'maker' | 'done'
 
 const STEP_INFO: Record<Step, { emoji: string; label: string }> = {
-  story: { emoji: '📖', label: '이야기' },
-  quiz: { emoji: '❓', label: '문제' },
-  fill: { emoji: '📰', label: '소개서' },
-  puzzle: { emoji: '🧩', label: '퍼즐' },
-  photo: { emoji: '📷', label: '사진' },
-  decorate: { emoji: '🎨', label: '꾸미기' },
-  maker: { emoji: '✍️', label: '만든 이' },
-  done: { emoji: '🎉', label: '완성' },
+  story: { emoji: '', label: '이야기' },
+  quiz: { emoji: '', label: '문제' },
+  fill: { emoji: '', label: '소개서' },
+  puzzle: { emoji: '', label: '퍼즐' },
+  photo: { emoji: '', label: '사진' },
+  decorate: { emoji: '', label: '꾸미기' },
+  maker: { emoji: '', label: '만든 이' },
+  done: { emoji: '', label: '완성' },
 }
 
 /** 임시 저장 (IndexedDB 'drafts', 키 = 인물 id) */
@@ -212,14 +212,7 @@ export function FollowFlow({ person, level, onExit, onHome }: Props) {
     <div className="screen follow">
       <div className="follow-top">
         {step !== 'done' && <BackButton onClick={back} label={idx === 0 ? '인물 고르기' : '뒤로'} />}
-        <ol className="stepper" aria-label="진행 단계">
-          {steps.map((s, i) => (
-            <li key={s} className={i < idx ? 'done' : i === idx ? 'now' : ''} aria-current={i === idx ? 'step' : undefined}>
-              <span aria-hidden>{i < idx ? '✅' : STEP_INFO[s].emoji}</span>
-              <span className="stepper-label">{STEP_INFO[s].label}</span>
-            </li>
-          ))}
-        </ol>
+        <Progress index={idx} total={steps.length} label={STEP_INFO[step].label} />
       </div>
       {body}
 
@@ -235,7 +228,7 @@ export function FollowFlow({ person, level, onExit, onHome }: Props) {
             </p>
             <div className="btn-pair">
               <button type="button" className="next-btn" onClick={() => resume(draft)}>
-                ▶ 이어서 하기
+                이어서 하기
               </button>
               <button type="button" className="sub-btn" onClick={discard}>
                 처음부터

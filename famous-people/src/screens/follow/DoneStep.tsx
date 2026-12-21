@@ -21,14 +21,15 @@ interface Props {
 }
 
 /** 완성: 인쇄 / 이미지·PDF 저장 / 보내기 (수준 1·2 같이 씀) */
-export function DoneStep({ data, personId, level, pieces = 0, onSaved, onAgain, againLabel = '👥 다른 인물 하기', onHome }: Props) {
-  const { settings, say, update } = useSettings()
+export function DoneStep({ data, personId, level, pieces = 0, onSaved, onAgain, againLabel = '다른 인물 하기', onHome }: Props) {
+  const { settings, say } = useSettings()
   const print = usePrint()
   const decor = data.decor
   const hasBack = sheetHasBack(data)
   const hasLineArt = !!data.lineArtUrl
+  // 뒷장 방향 뒤집기는 설정 > 기기 점검에서 한 번 정한다
   const flip = settings.printFlip
-  const setFlip = (v: boolean) => update({ printFlip: v })
+  const [more, setMore] = useState(false)
   const [colorIn, setColorIn] = useState(false)
   const [busy, setBusy] = useState('')
   const [note, setNote] = useState('')
@@ -116,10 +117,10 @@ export function DoneStep({ data, personId, level, pieces = 0, onSaved, onAgain, 
 
   return (
     <>
-      <ScreenTitle speech={`완성했어요! ${data.name} 소개서예요. 인쇄하거나 저장해요.`}>🎉 완성했어요!</ScreenTitle>
+      <ScreenTitle speech={`완성했어요! ${data.name} 소개서예요. 인쇄하거나 저장해요.`}>완성했어요!</ScreenTitle>
       <p className="step-note">
         {pieces > 0 && <>퍼즐 조각 {pieces}개를 모았어요. </>}
-        {saved === 'saved' && '이 컴퓨터에 보관했어요. ✅'}
+        {saved === 'saved' && '이 컴퓨터에 보관했어요.'}
         {saved === 'failed' && '이 컴퓨터에 보관하지 못했어요. 그림이나 PDF로 저장해 주세요.'}
       </p>
 
@@ -142,35 +143,32 @@ export function DoneStep({ data, personId, level, pieces = 0, onSaved, onAgain, 
 
       <div className="out-panel">
         <div className="out-group">
-          <div className="deco-label">🖨️ 인쇄</div>
+          <div className="deco-label">인쇄</div>
           <div className="deco-row">
-            {hasBack && (
-              <button type="button" className="out-btn primary" onClick={() => doPrint('both')}>
-                양면 인쇄
-              </button>
-            )}
-            <button type="button" className="out-btn" onClick={() => doPrint('front')}>
-              앞장만
+            <button type="button" className="out-btn primary" onClick={() => doPrint(hasBack ? 'both' : 'front')}>
+              {hasBack ? '양면 인쇄' : '인쇄'}
             </button>
-            {hasBack && (
-              <button type="button" className="out-btn" onClick={() => doPrint('back')}>
-                뒷장만
-              </button>
-            )}
           </div>
-          {hasBack && (
+          {(hasBack || hasLineArt) && (
+            <button type="button" className="more-toggle" aria-expanded={more} onClick={() => setMore(!more)}>
+              {more ? '접기' : '다른 인쇄 방법'}
+            </button>
+          )}
+          {more && (
             <div className="deco-row">
-              <button type="button" className={flip ? 'out-toggle on' : 'out-toggle'} aria-pressed={flip} onClick={() => setFlip(!flip)}>
-                {flip ? '✅' : '⬜'} 뒷장 방향 뒤집기
-              </button>
-              {hasLineArt && (
-                <button
-                  type="button"
-                  className={colorIn ? 'out-toggle on' : 'out-toggle'}
-                  aria-pressed={colorIn}
-                  onClick={() => setColorIn(!colorIn)}
-                >
-                  {colorIn ? '✅' : '⬜'} 색칠용으로 인쇄
+              {hasBack && (
+                <button type="button" className="out-btn" onClick={() => doPrint('front')}>
+                  앞장만
+                </button>
+              )}
+              {hasBack && (
+                <button type="button" className="out-btn" onClick={() => doPrint('back')}>
+                  뒷장만
+                </button>
+              )}
+              {hasBack && hasLineArt && (
+                <button type="button" className={colorIn ? 'out-toggle on' : 'out-toggle'} aria-pressed={colorIn} onClick={() => setColorIn(!colorIn)}>
+                  색칠용 뒷장
                 </button>
               )}
             </div>
@@ -178,22 +176,22 @@ export function DoneStep({ data, personId, level, pieces = 0, onSaved, onAgain, 
         </div>
 
         <div className="out-group">
-          <div className="deco-label">💾 저장·보내기</div>
+          <div className="deco-label">저장·보내기</div>
           <div className="deco-row">
             <button type="button" className="out-btn" onClick={savePng} disabled={!!busy}>
-              🖼️ 그림으로 저장
+              그림으로 저장
             </button>
             <button type="button" className="out-btn" onClick={savePdf} disabled={!!busy}>
-              📄 PDF로 저장
+              PDF로 저장
             </button>
             {canShareFiles() && (
               <button type="button" className="out-btn" onClick={share} disabled={!!busy}>
-                📤 보내기
+                보내기
               </button>
             )}
             {settings.padletUrl && (
               <a className="out-btn link" href={settings.padletUrl} target="_blank" rel="noopener noreferrer">
-                📌 패들릿 열기
+                패들릿 열기
               </a>
             )}
           </div>
@@ -211,7 +209,7 @@ export function DoneStep({ data, personId, level, pieces = 0, onSaved, onAgain, 
           {againLabel}
         </button>
         <button type="button" className="sub-btn" onClick={onHome}>
-          🏠 처음으로
+          처음으로
         </button>
       </div>
 

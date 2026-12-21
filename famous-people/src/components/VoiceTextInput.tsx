@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { canListen, listenOnce } from '../lib/voice'
+import { Icon } from './Icon'
 
 interface Props {
   value: string
@@ -10,7 +11,7 @@ interface Props {
   maxLength?: number
 }
 
-/** 키보드 또는 🎤 음성으로 쓰는 칸 */
+/** 키보드 또는 음성으로 쓰는 칸 */
 export function VoiceTextInput({ value, onChange, placeholder, label, multiline, maxLength = 80 }: Props) {
   const [listening, setListening] = useState(false)
   const stopRef = useRef<() => void>(() => {})
@@ -58,7 +59,7 @@ export function VoiceTextInput({ value, onChange, placeholder, label, multiline,
           onClick={toggleMic}
           aria-label={listening ? '듣기 멈추기' : '말로 쓰기'}
         >
-          {listening ? '⏹️' : '🎤'}
+          <Icon name={listening ? 'stop' : 'mic'} size={30} />
         </button>
       )}
     </div>

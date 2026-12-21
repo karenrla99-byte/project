@@ -22,7 +22,7 @@ function Thumb({ rec, onDelete }: { rec: PhotoRecord; onDelete: () => void }) {
         {rec.url && <span className="plib-url"> · {rec.url}</span>}
       </div>
       <button type="button" className="small-btn danger" onClick={onDelete}>
-        🗑 빼기
+        빼기
       </button>
     </div>
   )
@@ -89,7 +89,7 @@ export function PhotoLibrary({ people, records, personId, onPersonChange }: Prop
       setPending(null)
       setAuthor('')
       setUrl('')
-      setMsg(`${person.name} 사진을 넣었어요. ✅`)
+      setMsg(`${person.name} 사진을 넣었어요.`)
     } catch {
       setMsg('저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요.')
     }
@@ -104,7 +104,7 @@ export function PhotoLibrary({ people, records, personId, onPersonChange }: Prop
 
   return (
     <section id="photos">
-      <h2>📷 사진 보관함</h2>
+      <h2>사진 보관함</h2>
       <p className="set-note">
         출처를 적은 사진을 인물별로 넣어 두면 학생이 '사진 고르기'에서 골라요 (한 사람 {MAX_CANDIDATES}장까지). 자유 이용 사진(위키미디어
         공용 등)이나 직접 찍은 사진을 써요. 인터넷에서 찾은 사진은 수업(인쇄·전자칠판) 안에서만 쓰고 공개하지 않아요.
@@ -136,7 +136,7 @@ export function PhotoLibrary({ people, records, personId, onPersonChange }: Prop
         <h3>＋ {person.name} 사진 넣기</h3>
         <div className="plib-pick">
           <button type="button" className="small-btn" onClick={() => fileRef.current?.click()}>
-            📁 사진 파일 고르기
+            사진 파일 고르기
           </button>
           <div
             className="paste-zone"
@@ -151,7 +151,7 @@ export function PhotoLibrary({ people, records, personId, onPersonChange }: Prop
               } else setMsg('붙여 넣은 것에 사진이 없어요.')
             }}
           >
-            📋 여기를 누르고 Ctrl+V 로 붙여 넣어도 돼요
+            여기를 누르고 Ctrl+V 로 붙여 넣어도 돼요
           </div>
           <input
             ref={fileRef}
@@ -207,7 +207,7 @@ export function PhotoLibrary({ people, records, personId, onPersonChange }: Prop
               {missing.length > 0 && <p className="set-note">아직 비어 있는 칸: {missing.join(', ')}</p>}
               <div className="art-actions">
                 <button type="button" className="small-btn on" onClick={() => void add()} disabled={missing.length > 0}>
-                  ✅ 보관함에 넣기
+                  보관함에 넣기
                 </button>
                 <button type="button" className="small-btn" onClick={() => setPending(null)}>
                   그만두기

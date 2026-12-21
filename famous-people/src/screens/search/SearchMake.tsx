@@ -29,29 +29,29 @@ export function RealStep({ queries, safe, onNext }: { queries: string[]; safe: b
   const q = queries[qi] ?? ''
   return (
     <>
-      <ScreenTitle speech="진짜 검색. 구글이나 네이버에서 찾아봐요. 새 창이 열려요. 다 찾으면 이 화면으로 돌아와요.">🌐 진짜 검색</ScreenTitle>
+      <ScreenTitle speech="진짜 검색. 구글이나 네이버에서 찾아봐요. 새 창이 열려요. 다 찾으면 이 화면으로 돌아와요.">진짜 검색</ScreenTitle>
       {queries.length > 1 && (
         <div className="chip-row">
           {queries.map((x, i) => (
             <button key={x} type="button" className={i === qi ? 'chip on' : 'chip'} onClick={() => setQi(i)} aria-pressed={i === qi}>
-              🔍 검색어 {i + 1}: {x}
+              검색어 {i + 1}: {x}
             </button>
           ))}
         </div>
       )}
-      {queries.length === 1 && <div className="query-show">🔍 {q}</div>}
+      {queries.length === 1 && <div className="query-show">{q}</div>}
 
       <div className="real-rules">
-        <b>📌 약속</b>
-        <div>🏫 우리 수업 안에서만 찾아요.</div>
-        <div>📋 사진은 [복사]해서 이 앱에 [붙여 넣어요].</div>
-        <div>🔗 찾은 곳의 이름과 주소를 기억해요. 출처로 써요.</div>
+        <b>약속</b>
+        <div>우리 수업 안에서만 찾아요.</div>
+        <div>사진은 [복사]해서 이 앱에 [붙여 넣어요].</div>
+        <div>찾은 곳의 이름과 주소를 기억해요. 출처로 써요.</div>
         <SpeakButton text="약속. 우리 수업 안에서만 찾아요. 사진은 복사해서 이 앱에 붙여 넣어요. 찾은 곳의 이름과 주소를 기억해요." />
       </div>
 
       <div className="real-links">
         <div className="real-col">
-          <h2>📖 글 찾기</h2>
+          <h2>글 찾기</h2>
           <a className="real-link google" href={googleUrl(q, { safe })} target="_blank" rel="noopener noreferrer">
             구글에서 찾기
           </a>
@@ -60,7 +60,7 @@ export function RealStep({ queries, safe, onNext }: { queries: string[]; safe: b
           </a>
         </div>
         <div className="real-col">
-          <h2>🖼️ 사진 찾기</h2>
+          <h2>사진 찾기</h2>
           <a className="real-link google" href={googleUrl(q, { images: true, safe })} target="_blank" rel="noopener noreferrer">
             구글 이미지
           </a>
@@ -71,7 +71,7 @@ export function RealStep({ queries, safe, onNext }: { queries: string[]; safe: b
       </div>
       <p className="step-note">새 창에서 열려요. 다 찾으면 이 창으로 돌아와요.</p>
       <button type="button" className="next-btn" onClick={onNext}>
-        다 찾았어요 ▶
+        다 찾았어요
       </button>
     </>
   )
@@ -123,18 +123,18 @@ export function PhotoGetStep({
     const q = `이 사람이 ${who || '내가 찾는 사람'} 맞나요?`
     return (
       <>
-        <ScreenTitle speech={`확인 질문. ${q}`}>🤔 확인 질문</ScreenTitle>
+        <ScreenTitle speech={`확인 질문. ${q}`}>확인 질문</ScreenTitle>
         <div className="confirm-card">
           <img src={photo.url} alt="가져온 사진" />
           <div className="confirm-q">{q}</div>
           {hint && (
             <p className="hint-box">
-              💡 사진 밑 설명이나 글에서 이름을 찾아봐요. 그래도 모르면 [🙋 도와주세요]를 눌러요.
+              사진 밑 설명이나 글에서 이름을 찾아봐요. 그래도 모르면 [도와주세요]를 눌러요.
             </p>
           )}
           <div className="btn-pair">
             <button type="button" className="next-btn" onClick={onNext}>
-              👍 네, 맞아요
+              네, 맞아요
             </button>
             <button
               type="button"
@@ -144,7 +144,7 @@ export function PhotoGetStep({
                 say('사진 밑 설명이나 글에서 이름을 찾아봐요. 그래도 모르면 도와주세요를 눌러요.')
               }}
             >
-              🤷 잘 모르겠어요
+              잘 모르겠어요
             </button>
             <button
               type="button"
@@ -155,23 +155,23 @@ export function PhotoGetStep({
                 setHint(false)
               }}
             >
-              🔄 다른 사진
+              다른 사진
             </button>
           </div>
         </div>
-        <p className="no-publish">🔒 이 사진은 우리 수업(인쇄·전자칠판)에서만 써요. 인터넷에 올리지 않아요.</p>
+        <p className="no-publish">이 사진은 우리 수업(인쇄·전자칠판)에서만 써요. 인터넷에 올리지 않아요.</p>
       </>
     )
   }
 
   return (
     <>
-      <ScreenTitle speech="사진 가져오기. 찾은 사진을 붙여 넣거나 파일로 골라요. 사진 없이 해도 돼요.">🖼️ 사진 가져오기</ScreenTitle>
+      <ScreenTitle speech="사진 가져오기. 찾은 사진을 붙여 넣거나 파일로 골라요. 사진 없이 해도 돼요.">사진 가져오기</ScreenTitle>
       <div className="get-photo">
         {practicePhoto && (
           <button type="button" className="get-option" onClick={() => onPhoto({ url: practicePhoto.thumb, pasted: false, commons: practicePhoto })}>
             <img src={practicePhoto.thumb} alt="" />
-            <span>⭐ 연습 검색에서 고른 사진</span>
+            <span>연습 검색에서 고른 사진</span>
           </button>
         )}
         <div
@@ -188,10 +188,10 @@ export function PhotoGetStep({
             } else setMsg('붙여 넣은 것에 사진이 없어요. 사진에서 [이미지 복사]를 눌러요.')
           }}
         >
-          📋 여기를 누르고 붙여 넣기 (Ctrl+V)
+          여기를 누르고 붙여 넣기 (Ctrl+V)
         </div>
         <button type="button" className="get-option" onClick={() => fileRef.current?.click()}>
-          📁 사진 파일 고르기
+          사진 파일 고르기
         </button>
         <input
           ref={fileRef}
@@ -206,9 +206,9 @@ export function PhotoGetStep({
         />
       </div>
       {msg && <p className="hint-box">{msg}</p>}
-      <p className="no-publish">🔒 진짜 검색 사진은 우리 수업에서만 써요. 인터넷에 올리지 않아요.</p>
+      <p className="no-publish">진짜 검색 사진은 우리 수업에서만 써요. 인터넷에 올리지 않아요.</p>
       <button type="button" className="sub-btn wide" onClick={onNext}>
-        사진 없이 할래요 ▶
+        사진 없이 할래요
       </button>
     </>
   )
@@ -233,7 +233,7 @@ export function VerifyStep({ onRetry, onNext }: { onRetry: () => void; onNext: (
   const firstNo = ans.findIndex((a) => a === false)
   return (
     <>
-      <ScreenTitle speech={`3가지 확인. ${VERIFY.map((v, i) => `${i + 1}. ${v.q}?`).join(' ')}`}>✅ 3가지 확인</ScreenTitle>
+      <ScreenTitle speech={`3가지 확인. ${VERIFY.map((v, i) => `${i + 1}. ${v.q}?`).join(' ')}`}>3가지 확인</ScreenTitle>
       <div className="verify-list">
         {VERIFY.map((v, i) => (
           <div key={v.q} className={`verify-item ${ans[i] === true ? 'yes' : ans[i] === false ? 'no' : ''}`}>
@@ -255,21 +255,21 @@ export function VerifyStep({ onRetry, onNext }: { onRetry: () => void; onNext: (
                     if (!yes) say(v.advice)
                   }}
                 >
-                  {yes ? '⭕ 네' : '❌ 아니요'}
+                  {yes ? '네' : '아니요'}
                 </button>
               ))}
             </div>
-            {ans[i] === false && <p className="hint-box">💡 {v.advice}</p>}
+            {ans[i] === false && <p className="hint-box">{v.advice}</p>}
           </div>
         ))}
       </div>
       {firstNo >= 0 ? (
         <button type="button" className="next-btn" onClick={onRetry}>
-          🔎 다시 찾기
+          다시 찾기
         </button>
       ) : (
         <button type="button" className="next-btn" disabled={!allYes} onClick={onNext}>
-          {allYes ? '다 확인했어요 ▶' : '3가지를 다 확인해요'}
+          {allYes ? '다 확인했어요' : '3가지를 다 확인해요'}
         </button>
       )}
     </>
@@ -296,12 +296,12 @@ export function SourceStep({
   return (
     <>
       <ScreenTitle speech="출처 쓰기. 어디에서 찾았는지 써요. 사이트 이름, 만든 사람, 주소를 다 써야 소개서를 만들 수 있어요.">
-        📝 출처 쓰기
+        출처 쓰기
       </ScreenTitle>
       <p className="step-note">사이트 이름 · 만든 사람 · 주소를 다 써야 소개서를 만들 수 있어요.</p>
       {entries.map((e, i) => (
         <div key={e.kind} className="source-card">
-          <h2>{e.kind === '글' ? '📖 글 출처' : '🖼️ 사진 출처'}</h2>
+          <h2>{e.kind === '글' ? '글 출처' : '사진 출처'}</h2>
           {SOURCE_FIELDS.map((f) => {
             const empty = tried && !e[f.key].trim()
             const knownVal = e.known?.[f.key]
@@ -329,13 +329,13 @@ export function SourceStep({
                   </div>
                 )}
                 {f.key === 'url' && e.kind === '사진' && !knownVal && <span className="set-note">사진이 있던 곳의 주소창을 복사해서 붙여 넣어요.</span>}
-                {empty && <span className="field-need">⬆ 여기를 채워요</span>}
+                {empty && <span className="field-need">여기를 채워요</span>}
               </div>
             )
           })}
         </div>
       ))}
-      {tried && missing.length > 0 && <p className="hint-box" role="alert">✋ 출처를 다 채워야 소개서를 만들 수 있어요. ({missing.join(', ')})</p>}
+      {tried && missing.length > 0 && <p className="hint-box" role="alert">출처를 다 채워야 소개서를 만들 수 있어요. ({missing.join(', ')})</p>}
       <button
         type="button"
         className="next-btn"
@@ -345,7 +345,7 @@ export function SourceStep({
           else onNext()
         }}
       >
-        {missing.length ? `출처를 다 채워요 (${missing.length}칸 남았어요)` : '다 썼어요 ▶'}
+        {missing.length ? `출처를 다 채워요 (${missing.length}칸 남았어요)` : '다 썼어요'}
       </button>
     </>
   )
@@ -389,12 +389,12 @@ export function WriteStep({
 
   return (
     <>
-      <ScreenTitle speech="소개서 쓰기. 찾은 것을 내 말로 바꿔 써요. 이름, 한 일, 멋진 점은 꼭 써요.">✏️ 소개서 쓰기</ScreenTitle>
+      <ScreenTitle speech="소개서 쓰기. 찾은 것을 내 말로 바꿔 써요. 이름, 한 일, 멋진 점은 꼭 써요.">소개서 쓰기</ScreenTitle>
       <div className={article ? 'write-wrap with-text' : 'write-wrap'}>
         {article && (
           <aside className="write-source">
             <div className="write-source-head">
-              <b>📖 찾은 글: {article.title}</b>
+              <b>찾은 글: {article.title}</b>
               <button type="button" className="small-btn" onClick={() => setShowText((s) => !s)}>
                 {showText ? '접기' : '펼치기'}
               </button>
@@ -405,7 +405,7 @@ export function WriteStep({
                 <SpeakButton text={extract.slice(0, 500)} />
               </>
             )}
-            <div className="own-words">🔁 그대로 옮기지 말고, 내 말로 바꿔 써요.</div>
+            <div className="own-words">그대로 옮기지 말고, 내 말로 바꿔 써요.</div>
           </aside>
         )}
         <div className="write-fields">
@@ -442,10 +442,10 @@ export function WriteStep({
         </div>
       </div>
       {copied.length > 0 && (
-        <p className="hint-box">🔁 {copied.map((f) => f.label).join(', ')}: 찾은 글을 그대로 옮긴 것 같아요. 내 말로 바꿔 써 볼까요?</p>
+        <p className="hint-box">{copied.map((f) => f.label).join(', ')}: 찾은 글을 그대로 옮긴 것 같아요. 내 말로 바꿔 써 볼까요?</p>
       )}
       <button type="button" className="next-btn" disabled={missing.length > 0} onClick={onNext}>
-        {missing.length ? `${missing.map((f) => f.label).join(', ')}을 써요` : '다 썼어요 ▶'}
+        {missing.length ? `${missing.map((f) => f.label).join(', ')}을 써요` : '다 썼어요'}
       </button>
     </>
   )
@@ -468,7 +468,7 @@ export function SelfCheckStep({
   const done = marks.every(Boolean)
   return (
     <>
-      <ScreenTitle speech={`스스로 점검표. 잘했어요, 조금 했어요, 다음에 더 중에서 골라요. ${SELF_CHECKS.join('. ')}`}>🪞 스스로 점검표</ScreenTitle>
+      <ScreenTitle speech={`스스로 점검표. 잘했어요, 조금 했어요, 다음에 더 중에서 골라요. ${SELF_CHECKS.join('. ')}`}>스스로 점검표</ScreenTitle>
       <div className="self-table" role="table">
         {SELF_CHECKS.map((label, i) => (
           <div key={label} className="self-row" role="row">
@@ -495,19 +495,19 @@ export function SelfCheckStep({
       </div>
       {artBack && (
         <div className="back-choice">
-          <b>🔄 뒷장에 무엇을 넣을까요?</b>
+          <b>뒷장에 무엇을 넣을까요?</b>
           <div className="chip-row">
             <button type="button" className={artBack.value === 'found' ? 'chip on' : 'chip'} onClick={() => artBack.onChange('found')} aria-pressed={artBack.value === 'found'}>
-              🔎 내가 찾은 것
+              내가 찾은 것
             </button>
             <button type="button" className={artBack.value === 'art' ? 'chip on' : 'chip'} onClick={() => artBack.onChange('art')} aria-pressed={artBack.value === 'art'}>
-              🎨 대표 그림
+              대표 그림
             </button>
           </div>
         </div>
       )}
       <button type="button" className="next-btn" disabled={!done} onClick={onNext}>
-        {done ? '다 했어요 ▶' : '5가지를 다 골라요'}
+        {done ? '다 했어요' : '5가지를 다 골라요'}
       </button>
     </>
   )

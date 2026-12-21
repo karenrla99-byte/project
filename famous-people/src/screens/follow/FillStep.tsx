@@ -107,11 +107,11 @@ export function FillStep({ person, level, initial, onDone }: Props) {
           {q && slot !== 'great' && (
             hints.includes(slot) ? (
               <div className="write-hint">
-                💡 {q.pieceText} <SpeakButton text={q.pieceText} />
+                {q.pieceText} <SpeakButton text={q.pieceText} />
               </div>
             ) : (
               <button type="button" className="hint-btn" onClick={() => setHints([...hints, slot])}>
-                💡 힌트
+                힌트
               </button>
             )
           )}
@@ -137,7 +137,7 @@ export function FillStep({ person, level, initial, onDone }: Props) {
       <ScreenTitle
         speech={writing ? '소개서를 써요. 빈칸에 직접 써요.' : '소개서를 채워요. 조각을 끌어서 빈칸에 넣어요. 조각을 누르고 빈칸을 눌러도 돼요.'}
       >
-        📰 소개서를 채워요
+        소개서를 채워요
       </ScreenTitle>
 
       <div className="sheet">
@@ -173,7 +173,7 @@ export function FillStep({ person, level, initial, onDone }: Props) {
                     }}
                     aria-pressed={answers.great === g}
                   >
-                    {answers.great === g ? '⭐ ' : ''}
+                    {answers.great === g ? '' : ''}
                     {g}
                   </button>
                 </div>
@@ -185,14 +185,14 @@ export function FillStep({ person, level, initial, onDone }: Props) {
 
       {message && (
         <div className="hint-box" role="status">
-          <span aria-hidden>💡</span> {message}
+          <span aria-hidden></span> {message}
         </div>
       )}
 
       {!writing && (
         <div className="tray" aria-label="조각 상자">
           {tray.filter((s) => !answers[s]).length === 0 ? (
-            <span className="tray-empty">조각을 다 넣었어요! 🎉</span>
+            <span className="tray-empty">조각을 다 넣었어요!</span>
           ) : (
             tray
               .filter((s) => !answers[s])
@@ -217,7 +217,7 @@ export function FillStep({ person, level, initial, onDone }: Props) {
       )}
 
       <button type="button" className="next-btn" disabled={!allDone} onClick={() => onDone(answers)}>
-        {allDone ? '다 채웠어요 ▶' : '빈칸을 모두 채워요'}
+        {allDone ? '다 채웠어요' : '빈칸을 모두 채워요'}
       </button>
     </>
   )

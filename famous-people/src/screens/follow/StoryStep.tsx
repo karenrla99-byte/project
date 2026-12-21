@@ -20,7 +20,7 @@ export function StoryStep({ person, onNext }: { person: Person; onNext: () => vo
         ))}
       </ol>
       <button type="button" className="next-btn" onClick={onNext}>
-        다 읽었어요 ▶
+        다 읽었어요
       </button>
     </>
   )
