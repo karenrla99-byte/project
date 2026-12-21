@@ -11,7 +11,7 @@ export const GROUPS: Group[] = [
 ]
 
 /*
- * ⚠️ 초기 개발용 더미 데이터 (이순신·세종대왕·손흥민)
+ * ⚠️ 처음 6명 (이순신·세종대왕·유관순·김구·손흥민·김연아)
  * 문장과 사실은 정은 선생님 확인 후 교체한다.
  * TODO: 확인 필요 — 생년월일·태어난 곳·직업·한 일 등 모든 사실
  */
@@ -153,6 +153,142 @@ export const PEOPLE: Person[] = [
     needsCheck: true,
   },
   {
+    id: 'yu-gwan-sun',
+    name: '유관순',
+    groups: ['defend'],
+    emoji: '🇰🇷',
+    birth: '1902년 12월 16일', // TODO: 확인 필요 (음력·양력 표기 확인)
+    birthPlace: '충청남도 천안', // TODO: 확인 필요
+    job: '독립운동가',
+    oneLine: '"대한 독립 만세"를 외친 독립운동가예요.',
+    story: [
+      '유관순은 우리나라의 독립운동가예요.',
+      '그때 우리나라는 일본에게 나라를 빼앗겼어요.',
+      '유관순은 학생이었어요.', // TODO: 확인 필요
+      '1919년에 사람들과 함께 "대한 독립 만세"를 외쳤어요.', // TODO: 확인 필요 (3·1 운동, 아우내 장터 만세 운동)
+      '사람들은 유관순의 용기를 기억해요.',
+    ],
+    quiz: [
+      {
+        slot: 'who',
+        question: '이 사람의 이름은 무엇일까요?',
+        choices: ['유관순', '김연아', '세종대왕'],
+        answer: '유관순',
+        hint: '"대한 독립 만세"를 외쳤어요.',
+        pieceText: '유관순',
+        pieceEmoji: '🇰🇷',
+      },
+      {
+        slot: 'whenWhere',
+        question: '유관순은 어디에서 태어났을까요?',
+        choices: ['충청남도 천안', '강원도 춘천', '제주도'],
+        answer: '충청남도 천안',
+        hint: '"천"으로 시작하는 도시예요.',
+        pieceText: '충청남도 천안',
+        pieceEmoji: '🏡',
+      },
+      {
+        slot: 'job',
+        question: '유관순은 무슨 일을 했을까요?',
+        choices: ['독립운동가', '축구 선수', '화가'],
+        answer: '독립운동가',
+        hint: '나라를 되찾으려고 애쓴 사람이에요.',
+        pieceText: '독립운동가',
+        pieceEmoji: '✊',
+      },
+      {
+        slot: 'deed',
+        question: '유관순은 무엇이라고 외쳤을까요?',
+        choices: ['대한 독립 만세', '골인', '안녕하세요'],
+        answer: '대한 독립 만세',
+        hint: '우리나라가 자유로워지기를 바랐어요.',
+        pieceText: '"대한 독립 만세"를 외쳤어요.',
+        pieceEmoji: '📣',
+      },
+      {
+        slot: 'great',
+        question: '유관순의 멋진 점은 무엇일까요?',
+        choices: ['용기가 있어요', '노래를 잘해요', '스케이트를 잘 타요'],
+        answer: '용기가 있어요',
+        hint: '무서워도 만세를 외쳤어요.',
+        pieceText: '용기 있게 나라를 사랑했어요.',
+        pieceEmoji: '💪',
+      },
+    ],
+    greatChoices: ['용기 있게 나라를 사랑했어요.', '포기하지 않았어요.', '친구들과 힘을 모았어요.'],
+    photos: [],
+    references: ['TODO: 확인 필요'],
+    needsCheck: true,
+  },
+  {
+    id: 'kim-gu',
+    name: '김구',
+    groups: ['defend'],
+    emoji: '📜',
+    birth: '1876년 8월 29일', // TODO: 확인 필요
+    birthPlace: '황해도 해주', // TODO: 확인 필요
+    job: '독립운동가',
+    oneLine: '우리나라의 독립을 위해 평생 애쓴 독립운동가예요.',
+    story: [
+      '김구는 우리나라의 독립운동가예요.',
+      '호는 "백범"이에요.', // TODO: 확인 필요
+      '나라를 되찾으려고 다른 나라에서도 일했어요.', // TODO: 확인 필요 (대한민국 임시정부)
+      '자기 이야기를 『백범일지』라는 책으로 썼어요.', // TODO: 확인 필요
+      '김구는 우리나라가 문화의 힘이 강한 나라가 되기를 바랐어요.', // TODO: 확인 필요 (「나의 소원」)
+    ],
+    quiz: [
+      {
+        slot: 'who',
+        question: '이 사람의 이름은 무엇일까요?',
+        choices: ['김구', '이순신', '손흥민'],
+        answer: '김구',
+        hint: '호가 "백범"이에요.',
+        pieceText: '김구',
+        pieceEmoji: '📜',
+      },
+      {
+        slot: 'whenWhere',
+        question: '김구는 어디에서 태어났을까요?',
+        choices: ['황해도 해주', '부산', '강원도 춘천'],
+        answer: '황해도 해주',
+        hint: '지금은 북한에 있는 곳이에요.',
+        pieceText: '황해도 해주',
+        pieceEmoji: '🏡',
+      },
+      {
+        slot: 'job',
+        question: '김구는 무슨 일을 했을까요?',
+        choices: ['독립운동가', '피겨 스케이팅 선수', '임금'],
+        answer: '독립운동가',
+        hint: '나라를 되찾으려고 애쓴 사람이에요.',
+        pieceText: '독립운동가',
+        pieceEmoji: '✊',
+      },
+      {
+        slot: 'deed',
+        question: '김구가 쓴 책은 무엇일까요?',
+        choices: ['백범일지', '훈민정음', '홍길동전'],
+        answer: '백범일지',
+        hint: '김구의 호 "백범"이 들어가요.',
+        pieceText: '나라를 되찾으려고 애쓰고 『백범일지』를 썼어요.',
+        pieceEmoji: '📖',
+      },
+      {
+        slot: 'great',
+        question: '김구의 멋진 점은 무엇일까요?',
+        choices: ['나라를 사랑했어요', '공을 잘 차요', '노래를 잘해요'],
+        answer: '나라를 사랑했어요',
+        hint: '평생 나라를 위해 일했어요.',
+        pieceText: '평생 나라를 사랑했어요.',
+        pieceEmoji: '❤️',
+      },
+    ],
+    greatChoices: ['평생 나라를 사랑했어요.', '포기하지 않았어요.', '꿈이 컸어요.'],
+    photos: [],
+    references: ['TODO: 확인 필요'],
+    needsCheck: true,
+  },
+  {
     id: 'son-heung-min',
     name: '손흥민',
     groups: ['athlete'],
@@ -216,6 +352,74 @@ export const PEOPLE: Person[] = [
       },
     ],
     greatChoices: ['열심히 연습해요.', '항상 웃어요.', '동료를 도와줘요.'],
+    photos: [],
+    references: ['TODO: 확인 필요'],
+    needsCheck: true,
+  },
+  {
+    id: 'kim-yu-na',
+    name: '김연아',
+    groups: ['athlete'],
+    emoji: '⛸️',
+    birth: '1990년 9월 5일', // TODO: 확인 필요 (정은 선생님 최종 확인)
+    birthPlace: '경기도 부천', // TODO: 확인 필요
+    job: '피겨 스케이팅 선수',
+    oneLine: '얼음 위에서 멋지게 연기한 피겨 스케이팅 선수예요.',
+    story: [
+      '김연아는 우리나라의 피겨 스케이팅 선수예요.',
+      '얼음 위에서 음악에 맞춰 스케이트를 타요.',
+      '어릴 때부터 열심히 연습했어요.',
+      '2010년 올림픽에서 금메달을 땄어요.', // TODO: 확인 필요 (밴쿠버 동계 올림픽)
+      '많은 어린이가 김연아를 보고 꿈을 키웠어요.',
+    ],
+    quiz: [
+      {
+        slot: 'who',
+        question: '이 선수의 이름은 무엇일까요?',
+        choices: ['김연아', '유관순', '손흥민'],
+        answer: '김연아',
+        hint: '얼음 위에서 스케이트를 타요.',
+        pieceText: '김연아',
+        pieceEmoji: '⛸️',
+      },
+      {
+        slot: 'whenWhere',
+        question: '김연아는 어디에서 태어났을까요?',
+        choices: ['경기도 부천', '충청남도 천안', '황해도 해주'],
+        answer: '경기도 부천',
+        hint: '경기도에 있는 도시예요.',
+        pieceText: '경기도 부천',
+        pieceEmoji: '🏙️',
+      },
+      {
+        slot: 'job',
+        question: '김연아는 무슨 운동을 했을까요?',
+        choices: ['피겨 스케이팅', '축구', '수영'],
+        answer: '피겨 스케이팅',
+        hint: '얼음 위에서 음악에 맞춰 춤추듯 타요.',
+        pieceText: '피겨 스케이팅 선수',
+        pieceEmoji: '⛸️',
+      },
+      {
+        slot: 'deed',
+        question: '김연아는 올림픽에서 무엇을 땄을까요?',
+        choices: ['금메달', '거북선', '책'],
+        answer: '금메달',
+        hint: '1등이 받는 메달이에요.',
+        pieceText: '올림픽에서 금메달을 땄어요.',
+        pieceEmoji: '🥇',
+      },
+      {
+        slot: 'great',
+        question: '김연아의 멋진 점은 무엇일까요?',
+        choices: ['열심히 연습해요', '한글을 만들었어요', '배를 만들었어요'],
+        answer: '열심히 연습해요',
+        hint: '넘어져도 다시 일어나 연습했어요.',
+        pieceText: '넘어져도 다시 일어나 연습했어요.',
+        pieceEmoji: '🔥',
+      },
+    ],
+    greatChoices: ['넘어져도 다시 일어났어요.', '열심히 연습했어요.', '꿈을 이뤘어요.'],
     photos: [],
     references: ['TODO: 확인 필요'],
     needsCheck: true,

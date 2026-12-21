@@ -19,6 +19,8 @@ export interface Settings {
   realSearch: boolean
   /** 구글 검색에 세이프서치(safe=active) 붙이기 */
   safeSearch: boolean
+  /** 양면 인쇄 뒷장 방향 뒤집기 (프린터마다 다름 — 기기 점검에서 정함) */
+  printFlip: boolean
   padletUrl: string
   /** 연습 검색에서 위키미디어 공용 사진 찾기 보이기 */
   practicePhotos: boolean
@@ -35,6 +37,7 @@ const DEFAULTS: Settings = {
   controlPosition: 'default',
   realSearch: false,
   safeSearch: true,
+  printFlip: false,
   padletUrl: '',
   practicePhotos: true,
   hiddenPeople: [],

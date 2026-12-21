@@ -129,3 +129,12 @@
 .fd-checks td { border-bottom: 2px dashed #ccc; padding: 8px 4px; }
 .fd-mark { white-space: nowrap; text-align: right; font-weight: 800; }
 .fd-maker { margin-top: auto; text-align: right; font-size: 24px; font-weight: 800; }
+
+/* 프린터 시험 쪽 */
+.sp-test { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; border: 6px dashed #324e90; }
+.tp-corner { position: absolute; font-size: 44px; color: #324e90; line-height: 1; }
+.tp-corner.tl { top: 8px; left: 10px; } .tp-corner.tr { top: 8px; right: 10px; }
+.tp-corner.bl { bottom: 8px; left: 10px; } .tp-corner.br { bottom: 8px; right: 10px; }
+.tp-up { position: absolute; top: 30px; left: 0; right: 0; text-align: center; font-size: 44px; font-weight: 900; color: #324e90; }
+.tp-big { font-size: 150px; font-weight: 900; line-height: 1; }
+.tp-note { font-size: 26px; max-width: 860px; text-align: center; margin: 0; }

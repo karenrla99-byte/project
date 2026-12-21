@@ -5,6 +5,7 @@ import { useSettings, type ControlPosition, type FontScale, type SpeechMode } fr
 import { canSpeak, speak } from '../lib/speech'
 import { HELP_LEVELS } from '../data/levels'
 import { ArtworkSettings } from './settings/ArtworkSettings'
+import { DeviceCheck } from './settings/DeviceCheck'
 import { BackupReminder, BackupSettings, useUnbackedCount } from './settings/BackupSettings'
 import { SheetsGallery } from './settings/SheetsGallery'
 import { PeopleSettings } from './settings/PeopleSettings'
@@ -184,6 +185,8 @@ export function SettingsScreen({ onBack }: { onBack: () => void }) {
           />
         </Row>
       </section>
+
+      <DeviceCheck />
 
       <PeopleSettings
         photos={photos}

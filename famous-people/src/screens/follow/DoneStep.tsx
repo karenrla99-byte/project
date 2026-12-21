@@ -22,12 +22,13 @@ interface Props {
 
 /** 완성: 인쇄 / 이미지·PDF 저장 / 보내기 (수준 1·2 같이 씀) */
 export function DoneStep({ data, personId, level, pieces = 0, onSaved, onAgain, againLabel = '👥 다른 인물 하기', onHome }: Props) {
-  const { settings, say } = useSettings()
+  const { settings, say, update } = useSettings()
   const print = usePrint()
   const decor = data.decor
   const hasBack = sheetHasBack(data)
   const hasLineArt = !!data.lineArtUrl
-  const [flip, setFlip] = useState(false)
+  const flip = settings.printFlip
+  const setFlip = (v: boolean) => update({ printFlip: v })
   const [colorIn, setColorIn] = useState(false)
   const [busy, setBusy] = useState('')
   const [note, setNote] = useState('')

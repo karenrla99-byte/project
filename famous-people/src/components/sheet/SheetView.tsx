@@ -326,3 +326,23 @@ export function Scaled({ width, children }: { width: number; children: ReactNode
     </div>
   )
 }
+
+/** 프린터 시험 쪽: 양면 인쇄 뒷면 방향과 여백 확인용 */
+export function TestPage({ side }: { side: 'front' | 'back' }) {
+  return (
+    <div className="sp-page sp-test" style={{ width: 1122, height: 793 }}>
+      <div className="tp-corner tl">◤</div>
+      <div className="tp-corner tr">◥</div>
+      <div className="tp-corner bl">◣</div>
+      <div className="tp-corner br">◢</div>
+      <div className="tp-up">⬆ 위쪽</div>
+      <div className="tp-big">{side === 'front' ? '앞면 1' : '뒷면 2'}</div>
+      <p className="tp-note">
+        {side === 'front'
+          ? '종이를 뒤집어 뒷면을 봐요. 뒷면 "⬆ 위쪽"이 앞면과 같은 쪽이면 그대로, 거꾸로면 [뒷장 방향 뒤집기]를 켜요.'
+          : '이 글자가 바로 보이면 성공이에요. 네 귀퉁이 세모가 다 보이면 여백도 괜찮아요.'}
+      </p>
+      <div className="sp-copy">{COPYRIGHT}</div>
+    </div>
+  )
+}

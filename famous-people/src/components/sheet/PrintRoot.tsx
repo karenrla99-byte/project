@@ -1,12 +1,12 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import type { SheetRender } from '../../lib/sheets'
-import { SheetBack, SheetFront } from './SheetView'
+import { SheetBack, SheetFront, TestPage } from './SheetView'
 
 export interface PrintPage {
   data: SheetRender
   /** blank: 양면 인쇄에서 뒷장이 없는 소개서의 빈 쪽 (앞·뒤 짝을 맞춤) */
-  side: 'front' | 'back' | 'blank'
+  side: 'front' | 'back' | 'blank' | 'test-front' | 'test-back'
   /** 뒷장 방향 뒤집기 (양면 인쇄에서 뒷면이 거꾸로 나오는 프린터용) */
   flip?: boolean
   /** 색칠용 선그림으로 */
@@ -54,6 +54,8 @@ export function PrintProvider({ children }: { children: ReactNode }) {
                 <SheetFront data={p.data} />
               ) : p.side === 'back' ? (
                 <SheetBack data={p.data} colorIn={p.colorIn} />
+              ) : p.side === 'test-front' || p.side === 'test-back' ? (
+                <TestPage side={p.side === 'test-front' ? 'front' : 'back'} />
               ) : null}
             </div>
           ))}

@@ -285,3 +285,17 @@ h1, h2 { margin: 0; }
 .photo-card .photo-credit { font-size: 0.75rem; color: var(--muted); padding: 4px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 :root[data-controls='bottom'] .pe-actions { bottom: calc(var(--footer-h) + var(--topbar-h)); }
 .settings section > .small-btn { align-self: flex-start; }
+
+/* 기기 점검 */
+.dc-item { display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 2px dashed var(--line); }
+.dc-item h3 { margin: 0; font-size: 1.2rem; }
+.dc-item p { margin: 0; }
+.dc-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.dc-touch { display: flex; flex-direction: column; gap: 12px; }
+.dc-area { position: relative; width: min(560px, 100%); height: 220px; border: 3px solid var(--line); border-radius: 20px; background: var(--bg); overflow: hidden; }
+.dc-goal { position: absolute; top: 12px; right: 12px; width: 130px; height: 110px; border: 4px dashed var(--p-sky); border-radius: 18px; display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--muted); }
+.dc-goal.on { background: var(--c-green); border-style: solid; color: var(--fg); }
+.dc-ball { position: absolute; width: 90px; height: 90px; border-radius: 50%; background: var(--c-yellow); display: flex; align-items: center; justify-content: center; font-size: 2.6rem; cursor: grab; user-select: none; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.15); }
+.dc-taptap { display: flex; gap: 12px; flex-wrap: wrap; }
+.dc-log { font-weight: 700; min-height: 1.5em; }
+.dc-item > .small-btn { align-self: flex-start; }

@@ -1,3 +1,4 @@
+import { useSettings } from '../../lib/settings'
 import { useCallback, useEffect, useState } from 'react'
 import { pagesFor, usePrint } from '../../components/sheet/PrintRoot'
 import { Scaled, SheetFront } from '../../components/sheet/SheetView'
@@ -14,7 +15,9 @@ export function SheetsGallery({ onChanged }: { onChanged?: () => void }) {
   const print = usePrint()
   const [sheets, setSheets] = useState<SavedSheet[] | null>(null)
   const [picked, setPicked] = useState<string[]>([])
-  const [flip, setFlip] = useState(false)
+  const { settings, update } = useSettings()
+  const flip = settings.printFlip
+  const setFlip = (v: boolean) => update({ printFlip: v })
   const renders = useSavedRenders(sheets ?? [])
 
   const reload = useCallback(() => listSheets().then(setSheets), [])
