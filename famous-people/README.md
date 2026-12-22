@@ -1,7 +1,7 @@
 # 빛나는 사람들
 
 특수교육대상자용 "우리나라를 빛낸 인물" 조사·소개서 웹앱.
-기획 요약·작업 순서·규칙은 [`docs/handoff.md`](docs/handoff.md)를 봐요 (기획서 v5가 우선).
+기획 요약·작업 순서·규칙은 [`docs/handoff.md`](docs/handoff.md), 지금까지 만든 것과 다음에 바꿀 것은 [`docs/기획서.md`](docs/기획서.md)를 봐요.
 
 ## 실행
 
