@@ -1,8 +1,10 @@
+import { ArtTile, type Tint } from '../components/Art'
 import { BackButton, BigButton, ScreenTitle } from '../components/common'
 import { HELP_LEVELS } from '../data/levels'
 import type { HelpLevel } from '../data/types'
 import { useSettings } from '../lib/settings'
 
+const TINT: Record<HelpLevel, Tint> = { low: 'sun', mid: 'lime', high: 'sky' }
 
 interface Props {
   onPick: (level: HelpLevel) => void
@@ -19,13 +21,7 @@ export function HelpLevelSelect({ onPick, onBack }: Props) {
         {HELP_LEVELS.map((h) => (
           <BigButton
             key={h.id}
-            icon={
-              <span className="meter" aria-hidden>
-                {[0, 1, 2].map((n) => (
-                  <i key={n} className={n < (h.id === 'low' ? 3 : h.id === 'mid' ? 2 : 1) ? 'on' : ''} />
-                ))}
-              </span>
-            }
+            icon={<ArtTile name={`help-${h.id}`} tint={TINT[h.id]} size={140} />}
             label={h.label}
             sub={h.sub}
             color={h.color}

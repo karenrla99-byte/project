@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import type { ArtName } from '../../components/Art'
 import { BackButton, Progress } from '../../components/common'
 import { Icon } from '../../components/Icon'
 import type { Topic } from '../../data/levels'
@@ -34,21 +35,21 @@ type Step =
   | 'maker'
   | 'done'
 const ALL_STEPS: Step[] = ['narrow', 'words', 'check', 'name', 'practice', 'real', 'photo', 'verify', 'source', 'write', 'self', 'decorate', 'maker', 'done']
-const STEP_INFO: Record<Step, { emoji: string; label: string }> = {
-  narrow: { emoji: '', label: '좁히기' },
-  words: { emoji: '', label: '검색어' },
-  check: { emoji: '', label: '점검' },
-  name: { emoji: '', label: '이름' },
-  practice: { emoji: '', label: '연습 검색' },
-  real: { emoji: '', label: '진짜 검색' },
-  photo: { emoji: '', label: '사진' },
-  verify: { emoji: '', label: '확인' },
-  source: { emoji: '', label: '출처' },
-  write: { emoji: '', label: '쓰기' },
-  self: { emoji: '', label: '점검표' },
-  decorate: { emoji: '', label: '꾸미기' },
-  maker: { emoji: '', label: '만든 이' },
-  done: { emoji: '', label: '완성' },
+const STEP_INFO: Record<Step, { emoji: string; label: string; art: ArtName }> = {
+  narrow: { emoji: '', label: '좁히기', art: 'search' },
+  words: { emoji: '', label: '검색어', art: 'help-mid' },
+  check: { emoji: '', label: '점검', art: 'check' },
+  name: { emoji: '', label: '이름', art: 'who' },
+  practice: { emoji: '', label: '연습 검색', art: 'search' },
+  real: { emoji: '', label: '진짜 검색', art: 'link' },
+  photo: { emoji: '', label: '사진', art: 'camera' },
+  verify: { emoji: '', label: '확인', art: 'check' },
+  source: { emoji: '', label: '출처', art: 'copyright' },
+  write: { emoji: '', label: '쓰기', art: 'help-high' },
+  self: { emoji: '', label: '점검표', art: 'check' },
+  decorate: { emoji: '', label: '꾸미기', art: 'art' },
+  maker: { emoji: '', label: '만든 이', art: 'help-high' },
+  done: { emoji: '', label: '완성', art: 'trophy' },
 }
 const PHASES: { label: string; steps: Step[] }[] = [
   { label: '찾기', steps: ['narrow', 'words', 'check', 'name', 'practice', 'real'] },
@@ -289,7 +290,7 @@ export function SearchFlow({ topic, level, onExit, onHome }: Props) {
     <div className="screen follow search">
       <div className="follow-top">
         <BackButton onClick={back_} label={idx === 0 ? '주제 고르기' : '뒤로'} />
-        <Progress index={pi} total={phaseSteps.length} label={`${phase.label} · ${STEP_INFO[step].label}`} />
+        <Progress index={pi} total={phaseSteps.length} label={`${phase.label} · ${STEP_INFO[step].label}`} art={STEP_INFO[step].art} />
         <HelpButton />
       </div>
       {body}

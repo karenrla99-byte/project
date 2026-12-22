@@ -1,7 +1,10 @@
+import { ArtTile, TINTS, type ArtName } from '../components/Art'
 import { BackButton, BigButton, ScreenTitle } from '../components/common'
 import { TOPICS, type Topic } from '../data/levels'
 
-const COLORS = ['pink', 'blue', 'yellow', 'purple', 'green', 'yellow', 'blue'] as const
+const ART: Record<string, ArtName> = {
+  defend: 'defend', sport: 'sport', art: 'art', music: 'music', writing: 'writing', invent: 'invent', gangneung: 'gangneung',
+}
 
 interface Props {
   onPick: (topic: Topic) => void
@@ -18,7 +21,7 @@ export function TopicSelect({ onPick, onBack }: Props) {
           <BigButton
             key={t.id}
             label={t.label}
-            color={COLORS[i]}
+            icon={<ArtTile name={ART[t.id] ?? 'shine'} tint={TINTS[i % TINTS.length]} size={120} />}
             noSpeak
             onClick={() => onPick(t)}
           />

@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { useSettings } from '../lib/settings'
+import { Art, type ArtName } from './Art'
 import { Icon } from './Icon'
 
 /** 읽어 주기 버튼 (읽어 주기가 꺼져 있으면 숨김) */
@@ -50,18 +51,22 @@ interface BigButtonProps {
   speech?: string
   /** 화면 제목이 보기를 다 읽어 주면 카드마다 읽기 단추를 두지 않는다 */
   noSpeak?: boolean
+  /** 그림을 왼쪽에 두는 가로 카드 */
+  wide?: boolean
 }
 
 /** 큰 그림 버튼 (최소 80px) */
-export function BigButton({ emoji, icon, label, sub, onClick, color = 'yellow', selected, speech, noSpeak }: BigButtonProps) {
+export function BigButton({ emoji, icon, label, sub, onClick, color = 'yellow', selected, speech, noSpeak, wide }: BigButtonProps) {
   const text = speech ?? [label, sub].filter(Boolean).join('. ')
   return (
-    <div className={`big-btn-wrap color-${color}${selected ? ' selected' : ''}`}>
+    <div className={`big-btn-wrap color-${color}${selected ? ' selected' : ''}${icon ? ' with-art' : ''}${wide ? ' wide' : ''}`}>
       <button type="button" className="big-btn" onClick={onClick} aria-pressed={selected}>
         {icon}
         {!icon && emoji && <span className="big-btn-emoji" aria-hidden>{emoji}</span>}
-        <span className="big-btn-label">{label}</span>
-        {sub && <span className="big-btn-sub">{sub}</span>}
+        <span className="big-btn-text">
+          <span className="big-btn-label">{label}</span>
+          {sub && <span className="big-btn-sub">{sub}</span>}
+        </span>
       </button>
       {!noSpeak && <SpeakButton text={text} />}
     </div>
@@ -118,12 +123,15 @@ export function FullscreenButton() {
 }
 
 /** 진행 막대: 단계 이름 + 몇 번째인지 (단계 목록 대신) */
-export function Progress({ index, total, label }: { index: number; total: number; label: string }) {
+export function Progress({ index, total, label, art }: { index: number; total: number; label: string; art?: ArtName }) {
   const pct = Math.round(((index + 1) / total) * 100)
   return (
     <div className="progress" role="progressbar" aria-valuemin={1} aria-valuemax={total} aria-valuenow={index + 1} aria-label={`${total}단계 중 ${index + 1}단계: ${label}`}>
       <div className="progress-text">
-        <span className="progress-label">{label}</span>
+        <span className="progress-label">
+          {art && <Art name={art} size={34} />}
+          {label}
+        </span>
         <span className="progress-count">
           {index + 1} / {total}
         </span>

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ArtTile, personArt, personTint } from '../components/Art'
 import { BackButton, ScreenTitle } from '../components/common'
 import { GROUPS } from '../data/people'
 import { usePeople } from '../lib/people'
@@ -44,9 +45,7 @@ export function PersonSelect({ onPick, onBack }: Props) {
           {shown.map((p) => (
             <div key={p.id} className="person-card-wrap">
               <button type="button" className="person-card" onClick={() => onPick(p)}>
-                <span className="initial" aria-hidden>
-                  {p.name.slice(0, 1)}
-                </span>
+                <ArtTile name={personArt(p)} tint={personTint(p)} size={130} />
                 <span className="person-name">{p.name}</span>
                 <span className="person-line">{p.oneLine}</span>
               </button>

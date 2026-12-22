@@ -1,4 +1,6 @@
 import { useMemo, useState } from 'react'
+import { Art, ArtTile, personArt } from '../../components/Art'
+import { usePeople } from '../../lib/people'
 import { ScreenTitle, SpeakButton } from '../../components/common'
 import type { Person } from '../../data/types'
 import { useSettings } from '../../lib/settings'
@@ -14,8 +16,11 @@ interface Props {
  * 문제 5개. 틀려도 감점·실패 표시 없이 힌트를 주고 다시 고른다.
  * 맞히면 퍼즐 조각을 하나 얻는다 (모든 도움 단계에서).
  */
+const SLOT_TINT = { who: 'sun', whenWhere: 'sky', job: 'lime', deed: 'sun', great: 'coral' } as const
+
 export function QuizStep({ person, onDone }: Props) {
   const { say } = useSettings()
+  const { people } = usePeople()
   const [index, setIndex] = useState(0)
   const [tried, setTried] = useState<string[]>([])
   const [solved, setSolved] = useState(false)
@@ -58,14 +63,18 @@ export function QuizStep({ person, onDone }: Props) {
         })}
       </div>
 
-      <ScreenTitle speech={`${index + 1}번 문제. ${q.question}`}>
-        <span className="q-num">{index + 1}번</span> {q.question}
-      </ScreenTitle>
+      <div className="q-head">
+        <ArtTile name={q.slot} tint={SLOT_TINT[q.slot]} size={84} />
+        <ScreenTitle speech={`${index + 1}번 문제. ${q.question}`}>
+          <span className="q-num">{index + 1}번</span> {q.question}
+        </ScreenTitle>
+      </div>
 
       <div className="choice-grid">
         {choices.map((c) => {
           const wrong = tried.includes(c)
           const right = solved && c === q.answer
+          const who = people.find((p) => p.name === c)
           return (
             <div key={c} className="choice-wrap">
               <button
@@ -74,7 +83,8 @@ export function QuizStep({ person, onDone }: Props) {
                 onClick={() => pick(c)}
                 disabled={solved && !right}
               >
-                {c}
+                {who && <ArtTile name={personArt(who)} tint="lime" size={96} className="choice-art" />}
+                <span>{c}</span>
               </button>
               <SpeakButton text={c} />
             </div>
@@ -92,7 +102,7 @@ export function QuizStep({ person, onDone }: Props) {
       {solved && (
         <div className="got-piece" role="status">
           <span className="got-piece-icon" aria-hidden>
-            
+            <Art name="help-low" size={72} />
           </span>
           <div>
             <div className="got-title">딩동댕! 조각을 얻었어요</div>

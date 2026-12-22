@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import type { ArtName } from '../../components/Art'
 import { BackButton, Progress } from '../../components/common'
 import type { HelpLevel, Person, PhotoCandidate } from '../../data/types'
 import { useArtwork } from '../../lib/artwork'
@@ -19,15 +20,15 @@ import type { FollowResult, SheetAnswers } from './types'
 
 type Step = 'story' | 'quiz' | 'fill' | 'puzzle' | 'photo' | 'decorate' | 'maker' | 'done'
 
-const STEP_INFO: Record<Step, { emoji: string; label: string }> = {
-  story: { emoji: '', label: '이야기' },
-  quiz: { emoji: '', label: '문제' },
-  fill: { emoji: '', label: '소개서' },
-  puzzle: { emoji: '', label: '퍼즐' },
-  photo: { emoji: '', label: '사진' },
-  decorate: { emoji: '', label: '꾸미기' },
-  maker: { emoji: '', label: '만든 이' },
-  done: { emoji: '', label: '완성' },
+const STEP_INFO: Record<Step, { emoji: string; label: string; art: ArtName }> = {
+  story: { emoji: '', label: '이야기', art: 'follow' },
+  quiz: { emoji: '', label: '문제', art: 'quiz' },
+  fill: { emoji: '', label: '소개서', art: 'sheet' },
+  puzzle: { emoji: '', label: '퍼즐', art: 'help-low' },
+  photo: { emoji: '', label: '사진', art: 'camera' },
+  decorate: { emoji: '', label: '꾸미기', art: 'art' },
+  maker: { emoji: '', label: '만든 이', art: 'help-high' },
+  done: { emoji: '', label: '완성', art: 'trophy' },
 }
 
 /** 임시 저장 (IndexedDB 'drafts', 키 = 인물 id) */
@@ -212,7 +213,7 @@ export function FollowFlow({ person, level, onExit, onHome }: Props) {
     <div className="screen follow">
       <div className="follow-top">
         {step !== 'done' && <BackButton onClick={back} label={idx === 0 ? '인물 고르기' : '뒤로'} />}
-        <Progress index={idx} total={steps.length} label={STEP_INFO[step].label} />
+        <Progress index={idx} total={steps.length} label={STEP_INFO[step].label} art={STEP_INFO[step].art} />
       </div>
       {body}
 
